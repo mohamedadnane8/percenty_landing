@@ -1,0 +1,34 @@
+// Everything that changes between deployments lives here, so no page hard-codes a URL or an address.
+// Set the NEXT_PUBLIC_* values in .env.local or in the Vercel project. See .env.example.
+const env = (value: string | undefined) => value?.trim() || "";
+
+export const site = {
+  name: "Percenty",
+  tagline: "Small steps. Lasting change.",
+  description:
+    "Percenty helps you build habits by starting small, become who you want to be, and grow alongside friends who cheer you on.",
+  url: (env(process.env.NEXT_PUBLIC_SITE_URL) || "https://percenty.app").replace(/\/$/, ""),
+  // The address in the published policies and the app's Contact screen until a support@ mailbox replaces it
+  supportEmail: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "adnanealk@gmail.com",
+  // Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
+  appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL),
+  googlePlayUrl: env(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL),
+};
+
+// Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
+// of a guess, and filling it in here replaces that note everywhere it appears.
+export const legal = {
+  lastUpdated: "November 2, 2026",
+  // Who is legally responsible for the data, such as your full name or a registered company
+  operatorName: "",
+  // From the published privacy policy
+  operatorLocation: "Casablanca, Morocco",
+  // The DigitalOcean region of the production server, such as "Frankfurt, Germany"
+  hostingRegion: "",
+  // How long database backups live, or a statement that none are taken. The repo has no backup job to check.
+  backupRetention: "",
+  // The legal safeguard for sending data abroad, if one is in place. The repo cannot show this either.
+  transferSafeguards: "",
+  // From the published deletion policy. This is a manual process, so keep it to what you can really do.
+  emailDeletionTimeline: "within 30 days of confirming your identity, unless a different timeline is required by law",
+};

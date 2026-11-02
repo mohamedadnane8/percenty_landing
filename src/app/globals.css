@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* Values come from the app: src/themes/custom-theme.json, SpeechBubble, HabitHeatmap, and the mascot art. */
+@theme inline {
+  --color-cream: #f8faec;
+  --color-cream-deep: #f1f3e7;
+  --color-sage: #ecf2d8;
+  --color-sand: #eaefd2;
+  --color-leaf: #4fa65b;
+  --color-leaf-soft: #e3f6e5;
+  --color-forest: #2c7937;
+  --color-pine: #1b4a25;
+  --color-ink: #232323;
+  --color-muted: #55605a;
+
+  --color-heat-empty: #eef0e6;
+  --color-heat-tiny: #90ee90;
+  --color-heat-full: #228b22;
+
+  --color-streak: #f5efe3;
+  --color-streak-ink: #74583c;
+  --color-flame: #ff6b35;
+
+  --color-party-yellow: #d9d44f;
+  --color-party-pink: #dc3dae;
+  --color-party-blue: #2b90e6;
+
+  --color-note: #fff8e3;
+  --color-note-ink: #7a4f0c;
+
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-hand: var(--font-patrick), "Comic Sans MS", cursive;
+
+  --shadow-card: 0 2px 8px rgb(0 0 0 / 0.05);
+  --shadow-lift: 0 18px 40px -18px rgb(27 74 37 / 0.28);
+  --shadow-phone: 0 40px 70px -30px rgb(27 74 37 / 0.45);
+
+  --animate-drift: drift 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-forest);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-forest :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* Scroll-driven, so no script runs for it. Browsers without support just show everything in place. */
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 42%;
+  }
+
+  .heat-cell {
+    animation: fill-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(4% + var(--i) * 1.6%) entry calc(22% + var(--i) * 1.6%);
+  }
+}
+
+.pop {
+  animation: pop 0.38s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Long-form reading: the privacy, deletion, and support pages */
+.legal {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+.legal h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-pine);
+}
+
+.legal h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--color-pine);
+}
+
+.legal p {
+  margin-top: 0.75rem;
+}
+
+.legal ul,
+.legal ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.legal ul {
+  list-style: disc;
+}
+
+.legal ol {
+  list-style: decimal;
+}
+
+.legal li {
+  margin-top: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+.legal li::marker {
+  color: var(--color-forest);
+  font-weight: 700;
+}
+
+.legal a {
+  color: var(--color-forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal a:hover {
+  color: var(--color-pine);
+}

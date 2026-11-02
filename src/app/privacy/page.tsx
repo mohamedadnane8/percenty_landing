@@ -1,0 +1,228 @@
+import Link from "next/link";
+import { PageIntro, ToConfirm } from "@/components/legal";
+import { pageMetadata } from "@/lib/metadata";
+import { legal, site } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "Privacy Policy",
+  "What the Percenty app collects, why, who else handles it, and how you can remove it.",
+  "/privacy",
+);
+
+function SupportEmail() {
+  return <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
+}
+
+function Collected({ title, why, children }: { title: string; why: string; children: React.ReactNode }) {
+  return (
+    <>
+      <h3>{title}</h3>
+      <p className="!mt-0">{children}</p>
+      <p className="!mt-1 text-muted">
+        <strong className="font-bold">Why:</strong> {why}
+      </p>
+    </>
+  );
+}
+
+export default function PrivacyPage() {
+  return (
+    <article className="mx-auto max-w-3xl px-5 pt-8 pb-8 md:px-8 md:pt-14">
+      <PageIntro title="Privacy Policy" bubble="Take your time. I'm right here." mood="happy">
+        <p className="mt-3 font-semibold text-muted">Last updated: {legal.lastUpdated}</p>
+      </PageIntro>
+
+      <div className="legal mt-8">
+        <p>
+          Percenty is a habit-building app for iOS and Android. This policy explains what the app collects, why, who else handles it, and how
+          you can remove it. “We” means the people who run Percenty.
+        </p>
+
+        <div className="mt-6 rounded-2xl bg-sage p-5 sm:p-6">
+          <p className="!mt-0 text-lg font-extrabold text-pine">The short version</p>
+          <ul>
+            <li>We collect what the app needs to work: your account details, your habits, and your notification settings.</li>
+            <li>The app has no ads, no analytics tools, and no tracking across other companies&apos; apps or websites.</li>
+            <li>Partners only see the habits you choose to share with them.</li>
+            <li>You can delete your account from inside the app at any time.</li>
+          </ul>
+        </div>
+
+        <h2 id="who">Who runs Percenty</h2>
+        <p>
+          Percenty is run by {legal.operatorName || <ToConfirm>the full legal name of the person or company responsible for this data</ToConfirm>}
+          , based in {legal.operatorLocation}. You can reach us at <SupportEmail />.
+        </p>
+
+        <h2 id="collect">What we collect, and why</h2>
+
+        <Collected title="Account details" why="to sign you in, and to show your name to the partners you connect with.">
+          Your name, your email address, a username we generate from your email, and when you last signed in. If you sign up with an email and
+          password, we store the password only as a bcrypt hash.
+        </Collected>
+
+        <Collected title="Google and Apple sign-in" why="to confirm it's you, and to link that sign-in to your Percenty account.">
+          If you continue with Google or Apple, we receive your name and email address when the provider shares them, plus an ID for your
+          account with that provider. We never see your Google or Apple password. If you use Apple&apos;s Hide My Email, we receive the relay
+          address instead. For Apple sign-in we also keep a token that lets us revoke Percenty&apos;s access when you delete your account.
+        </Collected>
+
+        <Collected title="Your birthday, at email sign-up" why="to check that you're at least 13.">
+          Email sign-up asks for your birthday. The check happens in the app. The date is sent along with the sign-up request, but our server
+          doesn&apos;t store it.
+        </Collected>
+
+        <Collected title="Habits and progress" why="this is the app: it's how your habits, streaks, and calendar work.">
+          Your goals, habits, tiny versions, identities, emojis, schedules, reminder times, rewards, milestones, habit stacks, the days you log,
+          the days you miss, and your streaks.
+        </Collected>
+
+        <Collected title="Partners and invitations" why="to run accountability partnerships, and to let you stay in control of them.">
+          Who you partner with, the email address you enter to invite someone, any promise you write, encouragement you send, and the people
+          you block. If you invite someone who doesn&apos;t have an account, we keep the address you entered so the invite can find them if they
+          sign up with it. The app doesn&apos;t email them. You share the invite yourself.
+        </Collected>
+
+        <Collected title="Reports" why="so a report can be reviewed.">
+          If you report someone, we store who you reported, the reason you picked, and any details you added.
+        </Collected>
+
+        <Collected title="Device and notification data" why="to send reminders and partner updates to the right device, at the right local time, in your language.">
+          A push notification token for each device that allows notifications, whether the device is iOS or Android, a random ID the app creates
+          for each install, your time zone, your language, your notification settings and quiet hours, and your in-app notification history.
+        </Collected>
+
+        <Collected title="Feedback and support" why="to answer you and improve the app.">
+          Suggestions you send in the app, the optional reason you give when deleting your account, and any emails you send us.
+        </Collected>
+
+        <Collected title="Technical logs" why="to keep the service running and diagnose problems.">
+          Our server keeps rolling technical logs, which are overwritten as they fill up. Your IP address is used to connect you to the server,
+          and we don&apos;t store IP addresses in our database.
+        </Collected>
+
+        <h3>What we don&apos;t collect</h3>
+        <p className="!mt-0">
+          The app doesn&apos;t ask for your precise location, contacts, or photos, and doesn&apos;t use an advertising identifier. It contains no
+          advertising or analytics tools, and it doesn&apos;t track you across other companies&apos; apps or websites. We don&apos;t sell your
+          personal data.
+        </p>
+
+        <h2 id="partners">What your partners can see</h2>
+        <p>
+          A partnership is for one habit, and it starts only when the other person accepts. Before they accept, they see your name, the
+          habit&apos;s name, and any promise you added. Once they accept, they can see:
+        </p>
+        <ul>
+          <li>Your name and email address</li>
+          <li>That habit&apos;s name, emoji, goal, tiny version, and schedule</li>
+          <li>Your current streak and streak milestones for that habit</li>
+          <li>The days you logged it, whether each was the tiny version or the full habit, and recent missed days</li>
+          <li>Any promise you agreed to</li>
+        </ul>
+        <p>
+          They&apos;re told the morning after you miss a planned day, and after 3 missed days in a row they&apos;re nudged to check in. They
+          don&apos;t see your other habits, your rewards, or your identities. All of this works the same way in reverse when you support someone
+          else.
+        </p>
+        <p>
+          Either of you can end a partnership at any time, and you can block or report someone from the Together tab. If you reach out to a
+          friend, the app opens a draft in WhatsApp or your phone&apos;s share sheet. Percenty doesn&apos;t send or see that message, and that
+          app&apos;s own privacy policy applies.
+        </p>
+
+        <h2 id="providers">Who else handles your data</h2>
+        <ul>
+          <li>
+            <strong>DigitalOcean</strong> hosts our server and database.
+          </li>
+          <li>
+            <strong>Expo</strong> receives your push token and the text of each notification, and passes them on for delivery.
+          </li>
+          <li>
+            <strong>Apple and Google</strong> deliver push notifications to your device. If you sign in with one of them, they also confirm
+            your sign-in.
+          </li>
+          <li>
+            <strong>Vercel</strong> hosts this website, and handles standard request data such as IP addresses when you visit it.
+          </li>
+        </ul>
+        <p>
+          Notification text can include a habit&apos;s name or a partner&apos;s name. We may also disclose information when the law requires it,
+          or when it&apos;s needed to protect people&apos;s rights and safety.
+        </p>
+
+        <h2 id="retention">How long we keep it</h2>
+        <p>
+          We keep your data while your account is active. When you delete your account, it&apos;s removed as described on the{" "}
+          <Link href="/delete-account">account deletion page</Link>. After that:
+        </p>
+        <ul>
+          <li>
+            We keep a small deletion record for 90 days: a one-way hash of your email address, an internal account ID, the date, and the reason
+            if you gave one.
+          </li>
+          <li>Suggestions you sent in the app are kept, with the link to your account removed.</li>
+          <li>Reports you filed, and reports about you, are removed.</li>
+          <li>
+            Backups: {legal.backupRetention || <ToConfirm>whether database backups are taken, and how long they are kept</ToConfirm>}
+          </li>
+        </ul>
+
+        <h2 id="rights">Your choices and rights</h2>
+        <p>In the app, you can:</p>
+        <ul>
+          <li>Change your name and password in Settings, under Name &amp; password</li>
+          <li>Edit or delete any habit, under Manage Habits on the Home tab</li>
+          <li>Turn notifications on or off, and set quiet hours, in Settings under Notifications</li>
+          <li>End partnerships, and block or report people, from the Together tab</li>
+          <li>
+            <Link href="/delete-account">Delete your account</Link>
+          </li>
+        </ul>
+        <p>
+          Depending on where you live, you may also have the right to access, correct, delete, or export your data, and to object to or restrict
+          certain processing. To make a request, email <SupportEmail />.
+        </p>
+        <p>
+          If you&apos;re in the EEA or UK, we rely on these legal bases: performing our contract with you, our legitimate interests (such as
+          security and preventing abuse), your consent where it&apos;s required (such as push notifications), and legal obligations.
+        </p>
+
+        <h2 id="transfers">Where your data is stored</h2>
+        <p>
+          Our server is hosted by DigitalOcean in{" "}
+          {legal.hostingRegion || <ToConfirm>the region of the production server</ToConfirm>}. Our providers may process data in other countries,
+          so your data may be handled outside the country you live in.{" "}
+          {legal.transferSafeguards || <ToConfirm>the safeguards in place for international transfers, if any</ToConfirm>}
+        </p>
+
+        <h2 id="security">Security</h2>
+        <p>
+          The app talks to our server over HTTPS, passwords are stored only as bcrypt hashes, and the database isn&apos;t published to the
+          internet. No system is perfectly secure, so we can&apos;t promise that yours will never be exposed. If something goes wrong, email{" "}
+          <SupportEmail />.
+        </p>
+
+        <h2 id="children">Children</h2>
+        <p>
+          Percenty isn&apos;t meant for children under 13, or under the minimum age where they live. If you believe a child has created an
+          account, email <SupportEmail /> and we&apos;ll delete it.
+        </p>
+
+        <h2 id="website">This website</h2>
+        <p>This website doesn&apos;t use cookies or analytics, and it loads its fonts from its own server.</p>
+
+        <h2 id="changes">Changes to this policy</h2>
+        <p>If we change this policy, we&apos;ll post the new version here and update the date at the top.</p>
+
+        <h2 id="contact">Contact</h2>
+        <p>
+          Questions or requests: <SupportEmail />
+          <br />
+          {legal.operatorLocation}
+        </p>
+      </div>
+    </article>
+  );
+}

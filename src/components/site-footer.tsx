@@ -1,0 +1,78 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cacheLife } from "next/cache";
+import logo from "@/assets/logo.png";
+import { site } from "@/lib/site";
+
+async function CurrentYear() {
+  "use cache";
+  cacheLife("weeks");
+  return <>{new Date().getFullYear()}</>;
+}
+
+function StoreLink({ href, label }: { href: string; label: string }) {
+  if (href) {
+    return (
+      <a href={href} className="font-semibold text-muted hover:text-pine">
+        {label}
+      </a>
+    );
+  }
+  return <span className="font-semibold text-muted">{label} (coming soon)</span>;
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-20 bg-cream-deep">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-2.5 rounded-xl">
+            <Image src={logo} alt="" className="size-9 rounded-[11px]" sizes="36px" />
+            <span className="text-xl font-black tracking-tight text-pine">{site.name}</span>
+          </Link>
+          <p className="mt-3 font-hand text-2xl text-pine">{site.tagline}</p>
+        </div>
+
+        <nav aria-label="Help and legal">
+          <h2 className="text-sm font-extrabold tracking-wide text-pine uppercase">Help</h2>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link href="/support" className="font-semibold text-muted hover:text-pine">
+                Support
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="font-semibold text-muted hover:text-pine">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/delete-account" className="font-semibold text-muted hover:text-pine">
+                Account Deletion
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-sm font-extrabold tracking-wide text-pine uppercase">Get the app</h2>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <StoreLink href={site.appStoreUrl} label="App Store" />
+            </li>
+            <li>
+              <StoreLink href={site.googlePlayUrl} label="Google Play" />
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl border-t border-pine/10 px-5 py-6 text-sm text-muted md:px-8">
+        <p>
+          © <CurrentYear /> {site.name}. Inspired by the ideas in Atomic Habits by James Clear. Percenty is not affiliated with James
+          Clear or Atomic Habits.
+        </p>
+      </div>
+    </footer>
+  );
+}
