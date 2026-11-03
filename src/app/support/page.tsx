@@ -72,7 +72,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         </p>
         <p>
           Once they accept, they can see that habit&apos;s streak, celebrate your milestones, and hear the next morning if you miss a scheduled
-          day. After 3 missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
+          day. After 2 missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
           buying them a coffee. The app never collects it.
         </p>
         <p>

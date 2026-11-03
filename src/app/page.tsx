@@ -173,7 +173,7 @@ const friendHears = [
   {
     emoji: "💚",
     title: "When you need support",
-    body: "After 3 missed days in a row, we'll encourage them to check in.",
+    body: "After 2 missed days in a row, we'll encourage them to check in.",
   },
   {
     emoji: "💬",

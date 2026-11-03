@@ -121,7 +121,7 @@ export default function PrivacyPage() {
           <li>Any promise you agreed to</li>
         </ul>
         <p>
-          They&apos;re told the morning after you miss a planned day, and after 3 missed days in a row they&apos;re nudged to check in. They
+          They&apos;re told the morning after you miss a planned day, and after 2 missed days in a row they&apos;re nudged to check in. They
           don&apos;t see your other habits, your rewards, or your identities. All of this works the same way in reverse when you support someone
           else.
         </p>
