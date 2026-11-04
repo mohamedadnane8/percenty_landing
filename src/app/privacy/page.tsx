@@ -44,6 +44,7 @@ export default function PrivacyPage() {
             <li>We collect what the app needs to work: your account details, your habits, and your notification settings.</li>
             <li>The app has no ads, no analytics tools, and no tracking across other companies&apos; apps or websites.</li>
             <li>Partners only see the habits you choose to share with them.</li>
+            <li>We send email only for sign-up and password-reset codes, and for partner invitations you send.</li>
             <li>You can delete your account from inside the app at any time.</li>
           </ul>
         </div>
@@ -57,14 +58,24 @@ export default function PrivacyPage() {
         <h2 id="collect">What we collect, and why</h2>
 
         <Collected title="Account details" why="to sign you in, and to show your name to the partners you connect with.">
-          Your name, your email address, a username we generate from your email, and when you last signed in. If you sign up with an email and
-          password, we store the password only as a bcrypt hash.
+          Your name as you typed it, your email address, a username we generate from the part of your email before the @, and when you last
+          signed in. If you sign up with an email and password, we store the password only as a bcrypt hash. To keep you signed in, we also
+          keep a hashed copy of your sign-in token.
         </Collected>
 
         <Collected title="Google and Apple sign-in" why="to confirm it's you, and to link that sign-in to your Percenty account.">
           If you continue with Google or Apple, we receive your name and email address when the provider shares them, plus an ID for your
           account with that provider. We never see your Google or Apple password. If you use Apple&apos;s Hide My Email, we receive the relay
           address instead. For Apple sign-in we also keep a token that lets us revoke Percenty&apos;s access when you delete your account.
+        </Collected>
+
+        <Collected
+          title="Email verification and password reset"
+          why="to confirm that an email address is yours before we create an account for it, and to let you reset a forgotten password."
+        >
+          When you sign up with an email, we hold your name, email address, hashed password, time zone, and language until you enter the code we
+          email you, along with a hashed copy of that code. Entering it is what creates your account. Codes expire after 15 minutes and stop
+          working after 5 wrong tries. A password reset works the same way: we email a code and keep a hashed copy of it with your account.
         </Collected>
 
         <Collected title="Your birthday, at email sign-up" why="to check that you're at least 13.">
@@ -80,7 +91,14 @@ export default function PrivacyPage() {
         <Collected title="Partners and invitations" why="to run accountability partnerships, and to let you stay in control of them.">
           Who you partner with, the email address you enter to invite someone, any promise you write, encouragement you send, and the people
           you block. If you invite someone who doesn&apos;t have an account, we keep the address you entered so the invite can find them if they
-          sign up with it. The app doesn&apos;t email them. You share the invite yourself.
+          sign up with it.
+        </Collected>
+
+        <Collected title="Invitation emails" why="so the person you invite finds out about the invitation.">
+          When you invite someone, we send one email to the address you entered. It says your name and the habit&apos;s name, and asks them to
+          open Percenty, or to sign up with that address, to see the invitation. It doesn&apos;t include your email address, your goal, or your
+          promise. If the person already has an account, they also get the invitation in the app and as a push notification, and the email is a
+          copy.
         </Collected>
 
         <Collected title="Reports" why="so a report can be reviewed.">
@@ -130,11 +148,20 @@ export default function PrivacyPage() {
           friend, the app opens a draft in WhatsApp or your phone&apos;s share sheet. Percenty doesn&apos;t send or see that message, and that
           app&apos;s own privacy policy applies.
         </p>
+        <p>
+          If someone invited you: you&apos;ll have received one email, at the address they entered, from Percenty on their behalf. We keep that
+          address with the invitation for as long as the invitation exists, and we don&apos;t add it to a mailing list. To have it removed,
+          email <SupportEmail />.
+        </p>
 
         <h2 id="providers">Who else handles your data</h2>
         <ul>
           <li>
             <strong>DigitalOcean</strong> hosts our server and database.
+          </li>
+          <li>
+            <strong>Resend</strong> sends our emails: sign-up and password-reset codes, and partner invitations. It receives the recipient&apos;s
+            email address and the content of the message.
           </li>
           <li>
             <strong>Expo</strong> receives your push token and the text of each notification, and passes them on for delivery.
@@ -164,6 +191,10 @@ export default function PrivacyPage() {
           </li>
           <li>Suggestions you sent in the app are kept, with the link to your account removed.</li>
           <li>Reports you filed, and reports about you, are removed.</li>
+          <li>
+            If you start signing up but never enter the code, the details you entered stay on our server until you try again with the same email
+            address, or until you ask us to remove them.
+          </li>
           <li>
             Backups: {legal.backupRetention || <ToConfirm>whether database backups are taken, and how long they are kept</ToConfirm>}
           </li>

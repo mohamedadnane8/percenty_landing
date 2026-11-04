@@ -18,15 +18,16 @@ export const site = {
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.
 export const legal = {
-  lastUpdated: "November 3, 2026",
+  lastUpdated: "November 4, 2026",
   // Who is legally responsible for the data, such as your full name or a registered company
   operatorName: "",
   // From the published privacy policy
   operatorLocation: "Casablanca, Morocco",
   // The DigitalOcean region of the production server, such as "Frankfurt, Germany"
   hostingRegion: "",
-  // How long database backups live, or a statement that none are taken. The repo has no backup job to check.
-  backupRetention: "",
+  // From scripts/deploy.sh in the backend: a dump before each deploy, newest 10 kept. If DigitalOcean's own droplet backups are on, say so here.
+  backupRetention:
+    "when we update our server we normally take a database backup first, and we keep the 10 most recent ones. An account you delete can remain in those backups until newer ones replace them.",
   // The legal safeguard for sending data abroad, if one is in place. The repo cannot show this either.
   transferSafeguards: "",
   // From the published deletion policy. This is a manual process, so keep it to what you can really do.
