@@ -192,8 +192,8 @@ export default function PrivacyPage() {
           <li>Suggestions you sent in the app are kept, with the link to your account removed.</li>
           <li>Reports you filed, and reports about you, are removed.</li>
           <li>
-            If you start signing up but never enter the code, the details you entered stay on our server until you try again with the same email
-            address, or until you ask us to remove them.
+            If you start signing up but never enter the code, the details you entered are deleted automatically about 24 hours after we last
+            emailed you a code.
           </li>
           <li>
             Backups: {legal.backupRetention || <ToConfirm>whether database backups are taken, and how long they are kept</ToConfirm>}
@@ -222,10 +222,9 @@ export default function PrivacyPage() {
 
         <h2 id="transfers">Where your data is stored</h2>
         <p>
-          Our server is hosted by DigitalOcean in{" "}
-          {legal.hostingRegion || <ToConfirm>the region of the production server</ToConfirm>}. Our providers may process data in other countries,
-          so your data may be handled outside the country you live in.{" "}
-          {legal.transferSafeguards || <ToConfirm>the safeguards in place for international transfers, if any</ToConfirm>}
+          Our server is hosted by DigitalOcean{legal.hostingRegion ? ` in ${legal.hostingRegion}` : ""}. Our providers may process data in other
+          countries, so your data may be handled outside the country you live in.
+          {legal.transferSafeguards ? ` ${legal.transferSafeguards}` : ""}
         </p>
 
         <h2 id="security">Security</h2>

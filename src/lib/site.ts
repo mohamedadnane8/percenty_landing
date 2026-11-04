@@ -20,15 +20,17 @@ export const site = {
 export const legal = {
   lastUpdated: "November 4, 2026",
   // Who is legally responsible for the data, such as your full name or a registered company
-  operatorName: "",
+  operatorName: "Mohamed Adnane Al Khaiti",
   // From the published privacy policy
   operatorLocation: "Casablanca, Morocco",
-  // The DigitalOcean region of the production server, such as "Frankfurt, Germany"
+  // Optional. The DigitalOcean region of the production server, such as "London, United Kingdom". Read it off the droplet in the
+  // DigitalOcean dashboard. Empty means the policy just says "hosted by DigitalOcean".
   hostingRegion: "",
   // From scripts/deploy.sh in the backend: a dump before each deploy, newest 10 kept. If DigitalOcean's own droplet backups are on, say so here.
   backupRetention:
     "when we update our server we normally take a database backup first, and we keep the 10 most recent ones. An account you delete can remain in those backups until newer ones replace them.",
-  // The legal safeguard for sending data abroad, if one is in place. The repo cannot show this either.
+  // Optional. A full sentence about the legal safeguard for sending data abroad, added after checking each provider's data processing terms.
+  // Empty means the policy states no safeguard, which is the honest default until it is verified.
   transferSafeguards: "",
   // From the published deletion policy. This is a manual process, so keep it to what you can really do.
   emailDeletionTimeline: "within 30 days of confirming your identity, unless a different timeline is required by law",
