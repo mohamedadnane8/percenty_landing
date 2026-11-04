@@ -1,0 +1,60 @@
+project:
+  name: "Percenty App Store screenshots"
+  output_dir: "output/6.3-inch"
+  device: "iPhone 16 Pro - Black Titanium - Portrait"
+  output_size: "iPhone6_3"
+screenshots:
+  01_home:
+    template: "templates/shot.html"
+    variables:
+      variant: "1"
+      line1: "Small steps."
+      line2: "Lasting change."
+      subtitle: "Build habits that actually stick"
+    assets:
+      screen: "raw/01-home.png"
+  02_two_minutes:
+    template: "templates/shot.html"
+    variables:
+      variant: "2"
+      line1: "Start with just"
+      line2: "2 minutes."
+      subtitle: "Every habit has a tiny version"
+    assets:
+      screen: "raw/02-session.png"
+  03_together:
+    template: "templates/shot.html"
+    variables:
+      variant: "3"
+      line1: "Better"
+      line2: "together."
+      subtitle: "Invite a friend to cheer you on"
+    assets:
+      screen: "raw/03-invite.png"
+  04_streaks:
+    template: "templates/shot.html"
+    variables:
+      variant: "4"
+      line1: "Watch your"
+      line2: "streaks grow."
+      subtitle: "See every day you showed up"
+    assets:
+      screen: "raw/04-progress.png"
+  05_identity:
+    template: "templates/shot.html"
+    variables:
+      variant: "5"
+      line1: "Become who"
+      line2: "you want to be."
+      subtitle: "Give each habit an identity"
+    assets:
+      screen: "raw/05-identity.png"
+  06_wins:
+    template: "templates/shot.html"
+    variables:
+      variant: "6"
+      line1: "Celebrate the"
+      line2: "little wins."
+      subtitle: "Pick your own rewards"
+    assets:
+      screen: "raw/06-reward.png"
