@@ -8,7 +8,7 @@ interface PhoneProps {
   preload?: boolean;
 }
 
-// A real app screen in a simple device outline. The screenshot already includes the status bar and island.
+// A real app screen in a simple device outline. The screenshot already includes its own status bar.
 export function Phone({ src, alt, className = "", sizes = "(max-width: 768px) 70vw, 320px", preload }: PhoneProps) {
   return (
     <div className={`rounded-[3rem] bg-ink p-[9px] shadow-phone ${className}`}>

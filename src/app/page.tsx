@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import friendScreen from "@/assets/screens/friend.png";
-import homeScreen from "@/assets/screens/home.png";
+import homeScreen from "@/assets/screens/home.webp";
+import inviteScreen from "@/assets/screens/invite.webp";
 import partnerHabitScreen from "@/assets/screens/partner-habit.png";
-import progressScreen from "@/assets/screens/progress.png";
+import progressScreen from "@/assets/screens/progress.webp";
 import rewardScreen from "@/assets/screens/reward.png";
 import sessionFullScreen from "@/assets/screens/session-full.png";
 import sessionOfferScreen from "@/assets/screens/session-offer.png";
 import sessionTimerScreen from "@/assets/screens/session-timer.png";
-import togetherScreen from "@/assets/screens/together.png";
 import { Piece } from "@/components/confetti";
 import { Heatmap } from "@/components/heatmap";
 import { Mascot } from "@/components/mascot";
@@ -68,7 +68,7 @@ function Hero() {
 
           <Phone
             src={homeScreen}
-            alt="The Percenty home screen. The mascot says “You're a Reader. Confirm it more often!” above today's habits, each with its streak."
+            alt="The Percenty home screen. The mascot sits above today's habits, each with its streak and a Start or Done button."
             preload
             className="relative mx-auto w-[84%]"
           />
@@ -207,8 +207,8 @@ function Together() {
             className="order-2 w-[62vw] max-w-[16rem] shrink-0 snap-center md:order-none md:w-[14.5rem] md:translate-x-10 md:translate-y-10 md:-rotate-3 lg:w-[16rem] lg:translate-x-5"
           />
           <Phone
-            src={togetherScreen}
-            alt="The Together screen in Percenty, with a little check-in about Sam's streak and a circle of two friends."
+            src={inviteScreen}
+            alt="The Invite a friend screen in Percenty. A How it works card says a friend gets a gentle heads-up the day after a missed day, can celebrate your streaks, and is encouraged to check in after 2 missed days. Below it is an optional promise, such as I owe you a coffee."
             sizes="(max-width: 768px) 62vw, 288px"
             className="relative z-10 order-first w-[62vw] max-w-[16rem] shrink-0 snap-center md:order-none md:w-[16.5rem] md:max-w-none lg:w-[18rem]"
           />
@@ -294,7 +294,7 @@ function Identity() {
 
         <Phone
           src={progressScreen}
-          alt="The Progress screen in Percenty. Under Who you're becoming, it lists Reader, Runner, and Artist, above a habit's progress calendar."
+          alt="The Progress screen in Percenty. Under Who you're becoming, it lists Athletic, healthy, Knowledgeable, and Mindful, each with its votes from the last 30 days."
           className="rise mx-auto w-[72%] max-w-[19rem] md:w-full"
         />
       </div>
