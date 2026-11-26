@@ -18,7 +18,7 @@ export const site = {
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.
 export const legal = {
-  lastUpdated: "November 4, 2026",
+  lastUpdated: "November 26, 2026",
   // Who is legally responsible for the data, such as your full name or a registered company
   operatorName: "Mohamed Adnane Al Khaiti",
   // From the published privacy policy

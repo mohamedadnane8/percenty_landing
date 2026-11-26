@@ -14,6 +14,7 @@ export const metadata = pageMetadata(
 
 export default function DeleteAccountPage() {
   const mailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent("Account Deletion Request")}`;
+  const dataMailto = `mailto:${site.supportEmail}?subject=${encodeURIComponent("Data Deletion Request")}`;
 
   return (
     <article className="mx-auto max-w-3xl px-5 pt-8 pb-8 md:px-8 md:pt-14">
@@ -84,6 +85,16 @@ export default function DeleteAccountPage() {
           </li>
         </ul>
         <p>We may also keep limited records where the law requires it.</p>
+
+        <h2 id="delete-data">Delete some of your data without deleting your account</h2>
+        <p>
+          In the Percenty app you can delete individual habits (and their logged days and streaks), end partnerships, and remove blocks at any
+          time.
+        </p>
+        <p>
+          To delete any other data, email <a href={dataMailto}>{site.supportEmail}</a> from the address on your account with the subject{" "}
+          <strong>Data Deletion Request</strong> and tell us what you want removed. We&apos;ll handle it {legal.emailDeletionTimeline}.
+        </p>
 
         <h2 id="after">Afterwards</h2>
         <p>
