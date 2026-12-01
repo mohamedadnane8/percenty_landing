@@ -78,11 +78,6 @@ export default function PrivacyPage() {
           working after 5 wrong tries. A password reset works the same way: we email a code and keep a hashed copy of it with your account.
         </Collected>
 
-        <Collected title="Your birthday, at email sign-up" why="to check that you're at least 13.">
-          Email sign-up asks for your birthday. The check happens in the app. The date is sent along with the sign-up request, but our server
-          doesn&apos;t store it.
-        </Collected>
-
         <Collected title="Habits and progress" why="this is the app: it's how your habits, streaks, and calendar work.">
           Your goals, habits, tiny versions, identities, emojis, schedules, reminder times, rewards, milestones, habit stacks, the days you log,
           the days you miss, and your streaks.
@@ -108,6 +103,14 @@ export default function PrivacyPage() {
         <Collected title="Device and notification data" why="to send reminders and partner updates to the right device, at the right local time, in your language.">
           A push notification token for each device that allows notifications, whether the device is iOS or Android, a random ID the app creates
           for each install, your time zone, your language, your notification settings and quiet hours, and your in-app notification history.
+        </Collected>
+
+        <Collected
+          title="App version and use"
+          why="to help when you ask for support, to know who an app update would affect, and to improve the app."
+        >
+          The version of the app you use, whether it&apos;s on iOS or Android, and the last day you used it. From the information on this page
+          we also work out totals, such as how many people check in each week or which reminders are followed by a check-in.
         </Collected>
 
         <Collected title="Feedback and support" why="to answer you and improve the app.">
@@ -192,6 +195,10 @@ export default function PrivacyPage() {
           <li>Suggestions you sent in the app are kept, with the link to your account removed.</li>
           <li>Reports you filed, and reports about you, are removed.</li>
           <li>
+            When we act on an account, report, or suggestion, for example when we export or delete an account on request, we keep a note of
+            what was done and when for one year. Once an account is deleted, the note is no longer linked to it.
+          </li>
+          <li>
             If you start signing up but never enter the code, the details you entered are deleted automatically about 24 hours after we last
             emailed you a code.
           </li>
@@ -236,8 +243,9 @@ export default function PrivacyPage() {
 
         <h2 id="children">Children</h2>
         <p>
-          Percenty isn&apos;t meant for children under 13, or under the minimum age where they live. If you believe a child has created an
-          account, email <SupportEmail /> and we&apos;ll delete it.
+          Percenty isn&apos;t meant for children under 13, or under the minimum age where they live. When you create an account, with an
+          email address, Google, or Apple, you confirm that you&apos;re at least 13. We don&apos;t ask for your birthday. If you believe a
+          child has created an account, email <SupportEmail /> and we&apos;ll delete it.
         </p>
 
         <h2 id="website">This website</h2>

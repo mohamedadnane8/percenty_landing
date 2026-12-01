@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
           In the app
         </h2>
         <ol>
-          <li>Open Percenty and go to the <strong>Settings</strong> tab.</li>
+          <li>Open Percenty, tap your profile picture at the top right of <strong>Home</strong>, then <strong>Settings</strong>.</li>
           <li>Scroll to the bottom and tap <strong>Delete account</strong>.</li>
           <li>Tell us why, if you&apos;d like to. This is optional.</li>
           <li>Type <strong>DELETE</strong> and tap <strong>Delete Account</strong>.</li>
@@ -75,6 +75,10 @@ export default function DeleteAccountPage() {
             <strong>A deletion record, for 90 days:</strong> a one-way hash of your email address (not the address itself), an internal account ID,
             the date, and the reason if you gave one. It lets us match a later support request to a deletion, and it&apos;s removed automatically
             after 90 days.
+          </li>
+          <li>
+            <strong>A note of our own actions, for one year:</strong> if we acted on your account, for example by deleting it at your request,
+            we keep what was done and when. It is no longer linked to your account.
           </li>
           <li>
             <strong>Suggestions you sent in the app,</strong> with the link to your account removed. If one contains personal details you want
