@@ -39,7 +39,7 @@ export default function DeleteAccountPage() {
 
         <div className="mt-8 grid max-w-md grid-cols-2 gap-4 sm:gap-6">
           <figure>
-            <Phone src={settingsScreen} alt="The Settings tab in Percenty, with Delete account as the last item." sizes="(max-width: 640px) 45vw, 210px" className="rounded-[2rem] p-1.5 [&>img]:rounded-[1.6rem]" />
+            <Phone src={settingsScreen} alt="Settings in Percenty, with Delete account as the last item." sizes="(max-width: 640px) 45vw, 210px" className="rounded-[2rem] p-1.5 [&>img]:rounded-[1.6rem]" />
             <figcaption className="mt-3 text-sm leading-snug font-semibold text-muted">Delete account is the last item in Settings.</figcaption>
           </figure>
           <figure>

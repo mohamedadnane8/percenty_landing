@@ -11,7 +11,8 @@ export const site = {
   // The address in the published policies and the app's Contact screen until a support@ mailbox replaces it
   supportEmail: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "adnanealk@gmail.com",
   // Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
-  appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL),
+  // No country in the App Store link, so Apple sends each visitor to their own country's store.
+  appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL) || "https://apps.apple.com/app/percenty-habit-tracker/id6829891736",
   googlePlayUrl: env(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL),
 };
 

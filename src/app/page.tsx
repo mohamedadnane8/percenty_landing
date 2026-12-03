@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import friendScreen from "@/assets/screens/friend.png";
-import homeScreen from "@/assets/screens/home.webp";
-import inviteScreen from "@/assets/screens/invite.webp";
-import partnerHabitScreen from "@/assets/screens/partner-habit.png";
-import progressScreen from "@/assets/screens/progress.webp";
+import homeScreen from "@/assets/screens/home.png";
+import inviteScreen from "@/assets/screens/invite.png";
+import progressScreen from "@/assets/screens/progress.png";
 import rewardScreen from "@/assets/screens/reward.png";
 import sessionFullScreen from "@/assets/screens/session-full.png";
 import sessionOfferScreen from "@/assets/screens/session-offer.png";
 import sessionTimerScreen from "@/assets/screens/session-timer.png";
+import togetherAliveScreen from "@/assets/screens/together-alive.png";
+import togetherNoticeScreen from "@/assets/screens/together-notice.png";
 import { Piece } from "@/components/confetti";
 import { Heatmap } from "@/components/heatmap";
 import { Mascot } from "@/components/mascot";
@@ -68,7 +68,7 @@ function Hero() {
 
           <Phone
             src={homeScreen}
-            alt="The Percenty home screen. The mascot sits above today's habits, each with its streak and a Start or Done button."
+            alt="The Percenty home screen. The mascot says “You're someone who fuels your body well. Drink one glass is coming up.” above today's habits, each with its time, streak and a Start button."
             preload
             className="relative mx-auto w-[84%]"
           />
@@ -90,19 +90,19 @@ const sessionSteps = [
     src: sessionTimerScreen,
     title: "Start small",
     body: "Tap Start, and a 2-minute timer keeps you company.",
-    alt: "A Percenty session for the tiny version, Read one page. The mascot says “You're doing it!” above a 2-minute timer.",
+    alt: "A Percenty session for the tiny version, Drink one glass. The mascot says “I've got the clock.” inside a 2-minute timer ring.",
   },
   {
     src: sessionOfferScreen,
     title: "Then decide",
-    body: "Up for a little more? Keep going, or call it a day.",
-    alt: "After the tiny version, the mascot says “Look at you!” and asks “Up for a little more?”, with buttons for Keep going and I'm good for today.",
+    body: "Up for the full version? Keep going, or call it a day.",
+    alt: "After the tiny version, the mascot says “There you are!” and asks “Up for the full version?” of Drink 2L of water, with buttons for Keep going and I'm good for today.",
   },
   {
     src: sessionFullScreen,
     title: "Go all the way, if you like",
     body: "No rush. Stop whenever it's enough for today.",
-    alt: "A session for the full habit, Read 20 pages. The mascot says “Take your time. I'm right here.”",
+    alt: "A session for the full habit, Drink 2L of water. The mascot says “Take your time. I'm right here.”, with buttons for I did it and I'm good for today.",
   },
 ];
 
@@ -201,20 +201,20 @@ function Together() {
           className="rise -mx-5 mt-12 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto px-5 pt-2 pb-10 [scrollbar-width:none] md:mx-0 md:justify-center md:gap-0 md:overflow-visible md:px-0 md:pb-12"
         >
           <Phone
-            src={friendScreen}
-            alt="A friend's page in Percenty. It says Sam reached 30 in a row, with a Celebrate button and the habits you share."
+            src={togetherAliveScreen}
+            alt="The Together screen in Percenty. Friends sit in a row at the top, the mascot says “Sara and Omar showed up today. Your turn, Yasmine!”, and each friend's card shows their week, with a Celebrate button for a 7-day streak."
             sizes="(max-width: 768px) 62vw, 256px"
             className="order-2 w-[62vw] max-w-[16rem] shrink-0 snap-center md:order-none md:w-[14.5rem] md:translate-x-10 md:translate-y-10 md:-rotate-3 lg:w-[16rem] lg:translate-x-5"
           />
           <Phone
             src={inviteScreen}
-            alt="The Invite a friend screen in Percenty. A How it works card says a friend gets a gentle heads-up the day after a missed day, can celebrate your streaks, and is encouraged to check in after 2 missed days. Below it is an optional promise, such as I owe you a coffee."
+            alt="The Invite a friend screen in Percenty. It says they'll see when you show up and hear from us if you miss a day. You pick who to invite and which habit they'll cheer on, and can add an optional fun promise."
             sizes="(max-width: 768px) 62vw, 288px"
             className="relative z-10 order-first w-[62vw] max-w-[16rem] shrink-0 snap-center md:order-none md:w-[16.5rem] md:max-w-none lg:w-[18rem]"
           />
           <Phone
-            src={partnerHabitScreen}
-            alt="A partner's habit in Percenty: Meditate for 10 minutes, with its streak, schedule, promise, and a calendar of recent days."
+            src={togetherNoticeScreen}
+            alt="Friends' cards on the Together screen in Percenty. One reached 7 in a row with a Celebrate button, one has been quiet since Sunday with a Say hello button, and one is done today with a Cheer button."
             sizes="(max-width: 768px) 62vw, 256px"
             className="order-3 w-[62vw] max-w-[16rem] shrink-0 snap-center md:order-none md:w-[14.5rem] md:-translate-x-10 md:translate-y-10 md:rotate-3 lg:w-[16rem] lg:-translate-x-5"
           />
@@ -294,7 +294,7 @@ function Identity() {
 
         <Phone
           src={progressScreen}
-          alt="The Progress screen in Percenty. Under Who you're becoming, it lists Athletic, healthy, Knowledgeable, and Mindful, each with its votes from the last 30 days."
+          alt="The Progress screen in Percenty. It counts 305 votes for who you're becoming since October 22, with a chart of the last 30 days, then lists identities such as Someone who protects their sleep and Someone who fuels my body well, each with its votes."
           className="rise mx-auto w-[72%] max-w-[19rem] md:w-full"
         />
       </div>
@@ -325,7 +325,7 @@ function Growth() {
 }
 
 const rewards = [
-  { label: "A treat for going all the way", value: "Watch a movie" },
+  { label: "A treat for going all the way", value: "Favorite smoothie" },
   { label: "After 7 days in a row", value: "Play a game" },
 ];
 
@@ -334,7 +334,7 @@ function LittleWins() {
     <section aria-labelledby="wins" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <div className="grid items-center gap-12 md:grid-cols-[15rem_1fr] md:gap-10 lg:grid-cols-[21rem_1fr] lg:gap-16">
         <div className="rise relative order-2 mx-auto w-[72%] max-w-[19rem] md:order-1 md:w-full">
-          <Phone src={rewardScreen} alt="A Percenty celebration screen. The mascot says “Nice work, you showed up!” above the reward this person chose: Watch a movie." />
+          <Phone src={rewardScreen} alt="A Percenty celebration screen. The mascot says “Nice work—you showed up!” above the reward this person chose: Favorite smoothie." />
         </div>
 
         <div className="rise order-1 md:order-2">
