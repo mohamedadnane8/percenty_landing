@@ -2,19 +2,40 @@
 // Set the NEXT_PUBLIC_* values in .env.local or in the Vercel project. See .env.example.
 const env = (value: string | undefined) => value?.trim() || "";
 
+// MissService.CheckInAfterDays in the backend: a partner is prompted to check in after this many missed days in a row.
+// Listed in .claude/rules/user-facing-copy.md, so it changes with the backend.
+const checkInAfterDays = 2;
+
+// Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
+const googlePlayUrl = env(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL);
+
 export const site = {
   name: "Percenty",
+  // The name with what it is, everywhere a search engine or an assistant reads it. "Percenty" alone is also a Korean
+  // seller tool, and search engines read it as a typo for "percent".
+  longName: "Percenty Habit Tracker",
+  // The home page's title, built from what people type: App Store and Google both suggest "habit tracker with friends",
+  // and Google suggests "habit tracker free" and "habit tracker app for iphone" (checked 2026-12-03). Not "tiny habit":
+  // Google reads that as BJ Fogg's book or a band, and TINY HABITS is a trademark.
+  title: `Percenty: Habit Tracker With Friends – Free for ${googlePlayUrl ? "iPhone and Android" : "iPhone"}`,
   tagline: "Small steps. Lasting change.",
-  description:
-    "Percenty helps you build habits by starting small, become who you want to be, and grow alongside friends who cheer you on.",
+  // The meta description: what a search result shows under the title. Keep it under about 155 characters.
+  description: `Free iPhone habit tracker. Each habit has a tiny version for busy days, and an accountability partner checks in after ${checkInAfterDays} missed days in a row.`,
+  // What Percenty is, in one plain paragraph an assistant can quote. Shown on the home page and in the structured data.
+  // Only what the current build does: no Android, no features that are off in production.
+  summary: `Percenty is a free habit tracker for iPhone, in English and French. Every habit has a tiny version that still counts on a busy day, and you can invite a friend as your accountability partner: they see your streak, cheer you on, and check in after ${checkInAfterDays} missed days in a row. No leaderboards, no public feed.`,
+  checkInAfterDays,
   url: (env(process.env.NEXT_PUBLIC_SITE_URL) || "https://percenty.app").replace(/\/$/, ""),
   // The address in the published policies and the app's Contact screen until a support@ mailbox replaces it
   supportEmail: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "adnanealk@gmail.com",
   // Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
   // No country in the App Store link, so Apple sends each visitor to their own country's store.
   appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL) || "https://apps.apple.com/app/percenty-habit-tracker/id6829891736",
-  googlePlayUrl: env(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL),
+  googlePlayUrl,
 };
+
+// The number in the App Store link, for Safari's Smart App Banner. Empty when the app isn't published.
+export const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1] ?? "";
 
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.

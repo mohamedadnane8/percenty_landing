@@ -13,14 +13,14 @@ export function pageMetadata(title: string, description: string, path: string): 
     openGraph: {
       type: "website",
       siteName: site.name,
-      title: `${title} | ${site.name}`,
+      title: `${title} | ${site.longName}`,
       description,
       url: path,
       images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${site.name}`,
+      title: `${title} | ${site.longName}`,
       description,
       images: [shareImage],
     },

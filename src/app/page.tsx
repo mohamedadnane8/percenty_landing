@@ -21,15 +21,38 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// The app itself. No rating: Google only accepts ratings collected on this site, not copied from the App Store.
+// No FAQPage either: Google stopped showing FAQ results in May 2026.
 const appJsonLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
+  "@id": `${site.url}/#app`,
   name: site.name,
-  description: site.description,
+  alternateName: site.longName,
+  description: site.summary,
+  url: `${site.url}/`,
+  image: `${site.url}/icon.png`,
   applicationCategory: "LifestyleApplication",
-  operatingSystem: "iOS, Android",
-  url: site.url,
+  applicationSubCategory: "Habit tracker",
+  // Android joins when the Google Play link is set
+  operatingSystem: site.googlePlayUrl ? "iOS, Android" : "iOS",
+  inLanguage: ["en", "fr"],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  ...(site.appStoreUrl ? { installUrl: site.appStoreUrl } : {}),
+  publisher: { "@id": `${site.url}/#organization` },
 };
+
+// The plain answer to "what is Percenty?", right under the hero, where search engines and assistants look first
+function WhatIsPercenty() {
+  return (
+    <section aria-labelledby="what-is" className="mx-auto max-w-3xl px-5 pb-4 md:px-8">
+      <h2 id="what-is" className="text-2xl font-black tracking-tight text-pine md:text-3xl">
+        What is Percenty?
+      </h2>
+      <p className="mt-3 text-xl leading-relaxed text-pretty text-muted">{site.summary}</p>
+    </section>
+  );
+}
 
 function SectionHeading({ id, children, className = "" }: { id: string; children: React.ReactNode; className?: string }) {
   return (
@@ -441,6 +464,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
+      <WhatIsPercenty />
       <StartSmall />
       <Together />
       <Identity />

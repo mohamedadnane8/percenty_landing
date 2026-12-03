@@ -31,6 +31,7 @@ export function SiteFooter() {
             <span className="text-xl font-black tracking-tight text-pine">{site.name}</span>
           </Link>
           <p className="mt-3 font-hand text-2xl text-pine">{site.tagline}</p>
+          <p className="mt-2 max-w-xs text-muted">{site.name}, the habit tracker you keep with a friend.</p>
         </div>
 
         <nav aria-label="Help and legal">

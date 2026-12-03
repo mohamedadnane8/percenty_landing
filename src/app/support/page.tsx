@@ -2,21 +2,37 @@ import Link from "next/link";
 import { Mascot } from "@/components/mascot";
 import { SpeechBubble } from "@/components/speech-bubble";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
+import { legal, site } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Support",
-  "Get help with Percenty: contact support, read common questions, and find account deletion and privacy information.",
+  "Help and FAQ",
+  "Answers about Percenty, the free habit tracker for iPhone: tiny habits, accountability partners, missed days, French, Android, and how to reach us.",
   "/support",
 );
 
+// Each answer stands on its own, in plain words, because assistants quote one answer at a time.
+// Only what the current build does: check the app before adding a feature here.
 const faqs: { question: string; answer: React.ReactNode }[] = [
   {
     question: "What is Percenty?",
+    answer: <p>{site.summary}</p>,
+  },
+  {
+    question: "Is Percenty free?",
     answer: (
       <p>
-        Percenty is a habit-building app that helps you become the person you want to be, one small step at a time. Start with tiny actions,
-        build consistency, celebrate your progress, and invite friends to grow alongside you.
+        Yes. Percenty is free to download and use, with no ads, and inviting a friend as your accountability partner is free too. Your friend
+        needs their own free Percenty account.
+      </p>
+    ),
+  },
+  {
+    question: "How is Percenty different from other habit trackers?",
+    answer: (
+      <p>
+        Most habit trackers count what you did. Percenty is built to help you keep going: every habit has a tiny version that still counts on a
+        busy day, and a friend can be your accountability partner, cheering you on and checking in when you slip. There are no leaderboards and
+        no public feed, so you&apos;re never ranked against anyone.
       </p>
     ),
   },
@@ -62,6 +78,22 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: "What happens when I miss a day?",
+    answer: (
+      <>
+        <p>
+          Nothing dramatic. You can still log yesterday until the next morning, so a late evening counts. After that, a scheduled day with nothing
+          logged counts as missed: that habit&apos;s current streak starts again from zero, and your best streak is kept. Days the habit isn&apos;t
+          scheduled never count as missed.
+        </p>
+        <p>
+          If a friend supports that habit, they hear about it the next morning, and after {site.checkInAfterDays} missed days in a row they get a
+          gentle prompt to check in on you.
+        </p>
+      </>
+    ),
+  },
+  {
     question: "How do accountability partners work?",
     answer: (
       <>
@@ -72,7 +104,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         </p>
         <p>
           Once they accept, they can see that habit&apos;s streak, celebrate your milestones, and hear the next morning if you miss a scheduled
-          day. After 2 missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
+          day. After {site.checkInAfterDays} missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
           buying them a coffee. The app never collects it.
         </p>
         <p>
@@ -112,6 +144,27 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     ),
   },
   {
+    question: "Is Percenty available in French?",
+    answer: (
+      <p>
+        Yes. The app is in English and French. It opens in English: to switch, go to the Settings tab, tap Language and choose French. This
+        website is in English for now.
+      </p>
+    ),
+  },
+  {
+    question: "Is Percenty on Android?",
+    answer: site.googlePlayUrl ? (
+      <p>
+        Yes. Get it on <a href={site.googlePlayUrl}>Google Play</a>, or on the <a href={site.appStoreUrl}>App Store</a> for iPhone.
+      </p>
+    ) : (
+      <p>
+        Not yet. Percenty is on iPhone for now. When the Android version is out, the buttons on this site will link to Google Play.
+      </p>
+    ),
+  },
+  {
     question: "I can't sign in. What should I do?",
     answer: (
       <p>
@@ -123,6 +176,15 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
   {
     question: "Can I use the app offline?",
     answer: <p>Not yet. Percenty needs an internet connection to load your habits and save your progress.</p>,
+  },
+  {
+    question: "Who makes Percenty?",
+    answer: (
+      <p>
+        Percenty is built by {legal.operatorName}, an independent developer in {legal.operatorLocation}. Questions, ideas and bug reports sent to{" "}
+        <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> reach the person who builds the app.
+      </p>
+    ),
   },
   {
     question: "How do I delete my account?",
