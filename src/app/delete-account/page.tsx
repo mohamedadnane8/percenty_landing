@@ -62,6 +62,7 @@ export default function DeleteAccountPage() {
           <li>Your partnerships and any promises attached to them</li>
           <li>Your notifications, notification settings, and device push tokens</li>
           <li>People you blocked, and reports you filed or that were filed about you</li>
+          <li>The copy of your data the app keeps on your phone, when the app signs you out</li>
         </ul>
         <p>
           Your partners are told that a partnership has ended, and your name is removed from the notifications they&apos;ve received. If you signed

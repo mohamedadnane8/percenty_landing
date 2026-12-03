@@ -233,6 +233,20 @@ export default function PrivacyPage() {
           countries, so your data may be handled outside the country you live in.
           {legal.transferSafeguards ? ` ${legal.transferSafeguards}` : ""}
         </p>
+        <p>
+          The app also keeps a copy of some of your own data on your phone, in its private storage, so it can open and show your day without a
+          connection: your name and email address, your habits and what you logged in the last {legal.phoneCopyLogWindow}, your progress
+          totals, and what the Together tab shows (your partners&apos; names, the habits you share and their recent days, invitations, and
+          people you blocked). The app replaces this copy each time it reaches our server, and doesn&apos;t send it anywhere else. It&apos;s
+          removed when you sign out, when your session ends, or when someone else signs in on that phone, and a copy that hasn&apos;t been
+          updated for {legal.phoneCopyMaxAge} is thrown away. Deleting the app removes it too.
+        </p>
+        <p>
+          A habit you log with no connection waits on your phone until the app can send it to our server. If your session ends before it is
+          sent, it stays on the phone for {legal.unsentLogsKeptFor}, so you can sign back in and send it. Signing out yourself removes it.
+          With each log the app also sends the time you made it, which we keep with that day. If a partner was already told you missed a
+          day you had logged in time, it lets us tell them you didn&apos;t.
+        </p>
 
         <h2 id="security">Security</h2>
         <p>

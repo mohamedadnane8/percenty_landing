@@ -19,7 +19,7 @@ export const site = {
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.
 export const legal = {
-  lastUpdated: "November 26, 2026",
+  lastUpdated: "December 1, 2026",
   // Who is legally responsible for the data, such as your full name or a registered company
   operatorName: "Mohamed Adnane Al Khaiti",
   // From the published privacy policy
@@ -35,4 +35,11 @@ export const legal = {
   transferSafeguards: "",
   // From the published deletion policy. This is a manual process, so keep it to what you can really do.
   emailDeletionTimeline: "within 30 days of confirming your identity, unless a different timeline is required by law",
+  // The copy of a person's own data the app keeps on the phone, to open with no connection. From the app:
+  // LOG_WINDOW_DAYS (41 days) in src/context/habits/dayView.ts, and ANSWERS_KEPT_MS (30 days) in src/lib/answerStore.ts.
+  phoneCopyLogWindow: "six weeks",
+  phoneCopyMaxAge: "30 days",
+  // Logs not sent yet when a session ends by itself, kept for the same person to send. From the app:
+  // KEPT_AFTER_SESSION_END_MS (14 days) in src/features/offline/logic/outbox.ts.
+  unsentLogsKeptFor: "14 days",
 };
