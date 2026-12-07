@@ -91,9 +91,16 @@ export default function PrivacyPage() {
 
         <Collected title="Invitation emails" why="so the person you invite finds out about the invitation.">
           When you invite someone, we send one email to the address you entered. It says your name and the habit&apos;s name, and asks them to
-          open Percenty, or to sign up with that address, to see the invitation. It doesn&apos;t include your email address, your goal, or your
+          open Percenty, or to sign up with that address, to see the invitation. If they don&apos;t have an account, it also links to Percenty on the
+          App Store. It doesn&apos;t include your email address, your goal, or your
           promise. If the person already has an account, they also get the invitation in the app and as a push notification, and the email is a
           copy.
+        </Collected>
+
+        <Collected title="Challenges" why="to run a week-long race between two partners, and to show its result and your record.">
+          The challenges you send or accept: the habit&apos;s name and emoji, the dates, the bet if you add one (one of ours or your own words),
+          who joined, each person&apos;s days in the race and the time they showed up, the result, and the nudges you send and receive. The
+          reminder time you set for a challenge stays private to you.
         </Collected>
 
         <Collected title="Reports" why="so a report can be reviewed.">
@@ -147,6 +154,23 @@ export default function PrivacyPage() {
           else.
         </p>
         <p>
+          <strong>In a challenge.</strong> A challenge is a one-week race on one habit with a partner, and it starts only when they accept.
+          Before they accept, they see your name, the habit&apos;s name and emoji, and the bet. Once it starts, they can see:
+        </p>
+        <ul>
+          <li>
+            The days you showed up in that week, with the full habit or the 2-minute version, and which days were days off or paused
+          </li>
+          <li>The time you showed up each day, in your own time</li>
+          <li>Your 2-minute version, and whether you changed it that day</li>
+          <li>The score, the result, your record of challenges against each other, the bet, and the nudges you send them</li>
+        </ul>
+        <p>
+          They don&apos;t see your reminder time or your other habits. Either of you can leave at any time: the challenge then ends for both of
+          you, with no winner, and your habits stay. Ending the partnership, blocking the other person, or deleting your account ends it for
+          both too.
+        </p>
+        <p>
           Either of you can end a partnership at any time, and you can block or report someone from the Together tab. If you reach out to a
           friend, the app opens a draft in WhatsApp or your phone&apos;s share sheet. Percenty doesn&apos;t send or see that message, and that
           app&apos;s own privacy policy applies.
@@ -178,13 +202,14 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          Notification text can include a habit&apos;s name or a partner&apos;s name. We may also disclose information when the law requires it,
+          Notification text can include a habit&apos;s name, a partner&apos;s name, a challenge&apos;s score, or its bet. We may also disclose information when the law requires it,
           or when it&apos;s needed to protect people&apos;s rights and safety.
         </p>
 
         <h2 id="retention">How long we keep it</h2>
         <p>
-          We keep your data while your account is active. When you delete your account, it&apos;s removed as described on the{" "}
+          We keep your data while your account is active. Challenges and nudges are kept until your account is deleted, so your record with a
+          partner stays right. When you delete your account, it&apos;s removed as described on the{" "}
           <Link href="/delete-account">account deletion page</Link>. After that:
         </p>
         <ul>
