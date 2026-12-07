@@ -280,7 +280,7 @@ function Together() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-[1.75rem] leading-tight font-black text-balance md:text-4xl">No leaderboards. No public feed. Just people in your corner.</p>
             <p className="mt-3 text-lg text-pretty text-muted">
-              Add a little promise if you like, such as “I owe you a coffee ☕”. It&apos;s a promise between friends. The app never collects it, and
+              Add a little promise if you like, such as “I owe you a coffee ☕”. It&apos;s a promise between friends: no money goes through the app, and
               either of you can end a partnership anytime.
             </p>
           </div>
@@ -319,7 +319,7 @@ const challengeRules = [
   },
   {
     title: "The bet",
-    body: "The one behind pays up, and a tie lets you both off. It stays between you two: the app never collects it.",
+    body: "The one behind pays up, and a tie lets you both off. It stays between you two: no money goes through the app.",
   },
 ];
 
