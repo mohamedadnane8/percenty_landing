@@ -1,4 +1,5 @@
 import qrcode from "qrcode-generator";
+import { site } from "@/lib/site";
 
 // Blank modules around the code. The white card adds the rest of the margin a camera needs.
 const quiet = 2;
@@ -26,7 +27,7 @@ function QrCode({ value }: { value: string }) {
     <svg
       viewBox={`0 0 ${count + quiet * 2} ${count + quiet * 2}`}
       role="img"
-      aria-label="QR code that opens Percenty on the App Store"
+      aria-label={`QR code that opens ${site.name} on the App Store`}
       shapeRendering="crispEdges"
       className="size-[7.25rem] shrink-0 fill-pine"
     >
@@ -42,7 +43,7 @@ export function StoreQr({ href }: { href: string }) {
       <QrCode value={href} />
       <div>
         <p className="text-xl font-black text-pine">On a computer?</p>
-        <p className="mt-1 leading-snug text-muted">Point your iPhone&apos;s camera here to open Percenty on the App Store.</p>
+        <p className="mt-1 leading-snug text-muted">Point your iPhone&apos;s camera here to open {site.name} on the App Store.</p>
         {/* Forced, because the final section's cream focus ring would vanish on this white card */}
         <a href={href} className="mt-2 inline-block text-[0.95rem] font-extrabold text-forest underline-offset-4 hover:underline focus-visible:outline-forest!">
           Or open the App Store page

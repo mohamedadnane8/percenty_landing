@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import logo from "@/assets/logo.png";
+import { FooterAppStoreLink } from "@/components/page-campaign";
 import { site } from "@/lib/site";
 
 async function CurrentYear() {
@@ -28,10 +29,11 @@ export function SiteFooter() {
     <footer className="mt-20 bg-cream-deep">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
-          <Link href="/" className="inline-flex items-center gap-2.5 rounded-xl">
+          {/* A page load, not next/link, as in the header */}
+          <a href="/" className="inline-flex items-center gap-2.5 rounded-xl">
             <Image src={logo} alt="" className="size-9 rounded-[11px]" sizes="36px" />
             <span className="text-xl font-black tracking-tight text-pine">{site.name}</span>
-          </Link>
+          </a>
           <p className="mt-3 font-hand text-2xl text-pine">{site.tagline}</p>
           <p className="mt-2 max-w-xs text-muted">{site.name}, the habit tracker you keep with a friend.</p>
         </div>
@@ -61,7 +63,8 @@ export function SiteFooter() {
           <h2 className="text-sm font-extrabold tracking-wide text-pine uppercase">Get the app</h2>
           <ul className="mt-3 space-y-2">
             <li>
-              <StoreLink href={site.appStoreUrl} label="App Store" soon="iPhone version coming soon" />
+              {/* Always set (site.ts falls back to the published listing). On the home page it carries the version's campaign. */}
+              <FooterAppStoreLink className="font-semibold text-muted hover:text-pine" />
             </li>
             <li>
               <StoreLink href={site.googlePlayUrl} label="Google Play" soon="Android version coming soon" />

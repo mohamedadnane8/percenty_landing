@@ -2,6 +2,8 @@
 
 A static Next.js 16 site, live at `percenty.app`: `/`, `/support`, `/privacy`, `/delete-account`. No backend.
 
+`/` is an A/B test: `src/proxy.ts` serves `/b` (version B) to about half the visits, at the same address. See "The home page test" in `README.md` before changing the home page, the proxy or the sitemap.
+
 @AGENTS.md
 
 ## Commands

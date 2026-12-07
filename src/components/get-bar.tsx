@@ -10,11 +10,13 @@ import { site } from "@/lib/site";
 const headerHeight = 60;
 
 // A way to the App Store that stays at hand through a long page. iPhone only: on Android it would lead nowhere, and a
-// computer has the QR code. It shows from where the first button scrolls away until the last one comes up.
-export function GetBar({ href, after, before }: { href: string; after: string; before: string }) {
+// computer has the QR code. It shows from where the first button scrolls away until the last one comes up, and not
+// while `clearOf` is on screen (version B's card, which it would cover while it is being filled in).
+export function GetBar({ href, after, before, clearOf }: { href: string; after: string; before: string; clearOf?: string }) {
   const iPhone = useDevice() === "iphone";
   const [pastStart, setPastStart] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
+  const [overClear, setOverClear] = useState(false);
 
   useEffect(() => {
     if (!iPhone) return;
@@ -35,17 +37,24 @@ export function GetBar({ href, after, before }: { href: string; after: string; b
       rootMargin: "100000px 0px 0px 0px",
     });
 
+    const clear = clearOf ? document.getElementById(clearOf) : null;
+    const clearWatcher = new IntersectionObserver((entries) => setOverClear(entries[entries.length - 1].isIntersecting), {
+      rootMargin: `-${headerHeight}px 0px 0px 0px`,
+    });
+
     startWatcher.observe(start);
     endWatcher.observe(end);
+    if (clear) clearWatcher.observe(clear);
     return () => {
       startWatcher.disconnect();
       endWatcher.disconnect();
+      clearWatcher.disconnect();
     };
-  }, [iPhone, after, before]);
+  }, [iPhone, after, before, clearOf]);
 
   if (!iPhone) return null;
 
-  const shown = pastStart && !atEnd;
+  const shown = pastStart && !atEnd && !overClear;
 
   return (
     <div

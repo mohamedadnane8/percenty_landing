@@ -12,6 +12,8 @@
   --color-pine: #1b4a25;
   --color-ink: #232323;
   --color-muted: #55605a;
+  /* text-hint-color, which the app's HabitHeatmap also uses to outline today */
+  --color-hint: #5e6a55;
 
   --color-heat-empty: #eef0e6;
   --color-heat-tiny: #90ee90;

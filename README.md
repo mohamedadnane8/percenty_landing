@@ -19,10 +19,19 @@ Copy `.env.example` to `.env.local`, and add the same values in the Vercel proje
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical links, sitemap, social previews | `https://percenty.app` |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | The contact address on every page | The address in the published policies |
-| `NEXT_PUBLIC_APP_STORE_URL` | The App Store buttons | They read "Coming soon" and link nowhere |
-| `NEXT_PUBLIC_GOOGLE_PLAY_URL` | The Google Play buttons | They read "Coming soon" and link nowhere |
+| `NEXT_PUBLIC_APP_STORE_URL` | The App Store buttons and links | The published App Store listing |
+| `NEXT_PUBLIC_GOOGLE_PLAY_URL` | The Google Play button, shown to Android visitors | Android visitors read that Android is coming, and the footer says "Android version coming soon" |
+| `NEXT_PUBLIC_APP_STORE_PT` | The provider token from App Store Connect's campaign links, so each version of the home page counts its downloads | The App Store links work but aren't tracked |
 
 These are read at build time, so redeploy after changing them.
+
+## The home page test
+
+The home page is an A/B test of its first screen. `src/proxy.ts` serves each request for `/` either version A (`src/app/page.tsx`) or, about half the time, version B (`src/app/b/page.tsx`, which adds the "try it first" card), with the address unchanged and no cookie. Each version's App Store links carry its own campaign (`ct=home-a` or `ct=home-b`), and App Store Connect compares their product page views and downloads. Both versions are built from `src/components/home-page.tsx`, so below the hero they say the same thing.
+
+Visiting `/b` directly shows version B, marked `noindex` by a response header. Keep it out of the sitemap, and don't give it a robots meta tag: its HTML is also served at `/`.
+
+Link to `/` with a plain `<a>`, not `next/link`. The router fetches a page in several requests and the proxy splits each one, so a router navigation to `/` can mix or switch versions.
 
 ## Before relying on the legal pages
 

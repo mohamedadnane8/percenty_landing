@@ -51,6 +51,18 @@ function PlayGlyph() {
   );
 }
 
+// What Android visitors read where an iPhone gets the App Store button, until the Google Play link is set
+export function AndroidComing({ className = "" }: { className?: string }) {
+  return (
+    <p className={className}>
+      {/* A line break, if there is one, falls between the two sentences */}
+      <span>
+        <span className="inline-block">{site.name} is on iPhone for now.</span> <span className="inline-block">Android is coming.</span>
+      </span>
+    </p>
+  );
+}
+
 function StoreButton({ label, href, glyph, onForest }: { label: string; href: string; glyph: React.ReactNode; onForest?: boolean }) {
   return (
     <a
@@ -87,12 +99,9 @@ export function StoreButtons({ appStoreHref, qr, onForest, id, className = "" }:
     content = site.googlePlayUrl ? (
       <StoreButton label="Get it on Google Play" href={site.googlePlayUrl} glyph={<PlayGlyph />} onForest={onForest} />
     ) : (
-      <p className={`flex min-h-14 items-center justify-center text-center text-lg font-bold sm:justify-start sm:text-left ${onForest ? "text-cream" : "text-pine"}`}>
-        {/* A line break, if there is one, falls between the two sentences */}
-        <span>
-          <span className="inline-block">{site.name} is on iPhone for now.</span> <span className="inline-block">Android is coming.</span>
-        </span>
-      </p>
+      <AndroidComing
+        className={`flex min-h-14 items-center justify-center text-center text-lg font-bold sm:justify-start sm:text-left ${onForest ? "text-cream" : "text-pine"}`}
+      />
     );
   } else {
     content = (
