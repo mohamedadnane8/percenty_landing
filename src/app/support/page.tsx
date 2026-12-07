@@ -99,8 +99,8 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
       <>
         <p>
           You can invite a friend to support a specific habit. Add one in the last step of creating a habit, or from the Together tab. Your friend
-          needs a Percenty account using the email address you invited. The app doesn&apos;t email them, so if they&apos;re new you can share the
-          invite yourself.
+          gets one email from Percenty about the invite. If they&apos;re new, it links to Percenty on the{" "}
+          <a href={site.appStoreUrl}>App Store</a>, and they see your invite once they sign up with the email address you invited.
         </p>
         <p>
           Once they accept, they can see that habit&apos;s streak, celebrate your milestones, and hear the next morning if you miss a scheduled
@@ -168,8 +168,9 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
     question: "I can't sign in. What should I do?",
     answer: (
       <p>
-        If you signed up with Google or Apple, use that same button on the sign-in screen. Password reset isn&apos;t in the app yet, so if you&apos;ve
-        forgotten your password, email us from the address on your account and we&apos;ll help.
+        If you signed up with Google or Apple, use that same button on the sign-in screen. If you&apos;ve forgotten your password, tap “Forgot
+        password?” on the sign-in screen: we&apos;ll email you a code to choose a new one. Still stuck? Email us from the address on your account
+        and we&apos;ll help.
       </p>
     ),
   },
