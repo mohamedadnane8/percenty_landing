@@ -105,7 +105,7 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
         <p>
           Once they accept, they can see that habit&apos;s streak, celebrate your milestones, and hear the next morning if you miss a scheduled
           day. After {site.checkInAfterDays} missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
-          buying them a coffee. The app never collects it.
+          buying them a coffee. No money goes through the app.
         </p>
         <p>
           Either of you can end the partnership anytime, and you can block or report someone from the Together tab. The{" "}

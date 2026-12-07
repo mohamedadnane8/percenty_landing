@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
       <div className="legal mt-8">
         <p>
-          Percenty is a habit-building app for iOS and Android. This policy explains what the app collects, why, who else handles it, and how
+          Percenty is a habit-building app for iPhone. Android is coming. This policy explains what the app collects, why, who else handles it, and how
           you can remove it. “We” means the people who run Percenty.
         </p>
 
