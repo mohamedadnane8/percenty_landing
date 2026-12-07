@@ -60,10 +60,15 @@ export default function DeleteAccountPage() {
           <li>Your profile and sign-in details, including any linked Google or Apple sign-in</li>
           <li>Your habits, habit stacks, logged days, streaks, rewards, and milestones</li>
           <li>Your partnerships and any promises attached to them</li>
+          <li>Your side of any challenge: your days in it, the nudges you sent and received, and a bet you wrote in your own words</li>
           <li>Your notifications, notification settings, and device push tokens</li>
           <li>People you blocked, and reports you filed or that were filed about you</li>
           <li>The copy of your data the app keeps on your phone, when the app signs you out</li>
         </ul>
+        <p>
+          Any challenge you&apos;re in ends for both of you, with no winner, and the other person isn&apos;t notified. They keep their own side
+          of it: its name, its dates and their own days. Once they delete their account too, nothing of the challenge is left.
+        </p>
         <p>
           Your partners are told that a partnership has ended, and your name is removed from the notifications they&apos;ve received. If you signed
           in with Apple, we also ask Apple to revoke Percenty&apos;s access. If you signed in with Google, you can remove Percenty from your Google

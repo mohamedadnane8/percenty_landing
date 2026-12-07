@@ -10,7 +10,9 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-function StoreLink({ href, label }: { href: string; label: string }) {
+// "soon" is what shows until the store link exists. It names the platform, so "coming soon" can't be read as being about
+// the store listed above it.
+function StoreLink({ href, label, soon }: { href: string; label: string; soon: string }) {
   if (href) {
     return (
       <a href={href} className="font-semibold text-muted hover:text-pine">
@@ -18,7 +20,7 @@ function StoreLink({ href, label }: { href: string; label: string }) {
       </a>
     );
   }
-  return <span className="font-semibold text-muted">{label} (coming soon)</span>;
+  return <span className="font-semibold text-muted">{soon}</span>;
 }
 
 export function SiteFooter() {
@@ -59,10 +61,10 @@ export function SiteFooter() {
           <h2 className="text-sm font-extrabold tracking-wide text-pine uppercase">Get the app</h2>
           <ul className="mt-3 space-y-2">
             <li>
-              <StoreLink href={site.appStoreUrl} label="App Store" />
+              <StoreLink href={site.appStoreUrl} label="App Store" soon="iPhone version coming soon" />
             </li>
             <li>
-              <StoreLink href={site.googlePlayUrl} label="Google Play" />
+              <StoreLink href={site.googlePlayUrl} label="Google Play" soon="Android version coming soon" />
             </li>
           </ul>
         </div>
