@@ -33,6 +33,11 @@ export const site = {
   googlePlayUrl,
 };
 
+// The home page's Challenges section. The site says only what the live app does, and challenges aren't in it yet, so
+// the section isn't rendered unless NEXT_PUBLIC_SHOW_CHALLENGES is "true". Switch it on with the challenges release,
+// together with legal.lastUpdated and the home page's date in app/sitemap.ts.
+export const showChallenges = env(process.env.NEXT_PUBLIC_SHOW_CHALLENGES) === "true";
+
 // The number in the App Store link, for Safari's Smart App Banner. Empty when the app isn't published.
 export const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1] ?? "";
 

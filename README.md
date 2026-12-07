@@ -22,6 +22,7 @@ Copy `.env.example` to `.env.local`, and add the same values in the Vercel proje
 | `NEXT_PUBLIC_APP_STORE_URL` | The App Store buttons and links | The published App Store listing |
 | `NEXT_PUBLIC_GOOGLE_PLAY_URL` | The Google Play button, shown to Android visitors | Android visitors read that Android is coming, and the footer says "Android version coming soon" |
 | `NEXT_PUBLIC_APP_STORE_PT` | The provider token from App Store Connect's campaign links, so each version of the home page counts its downloads | The App Store links work but aren't tracked |
+| `NEXT_PUBLIC_SHOW_CHALLENGES` | `true` adds the Challenges section to both versions of the home page. Set it with the challenges release, and update `legal.lastUpdated` and the date for `/` in `src/app/sitemap.ts` then | No Challenges section, since the site says only what the live app does |
 
 These are read at build time, so redeploy after changing them.
 

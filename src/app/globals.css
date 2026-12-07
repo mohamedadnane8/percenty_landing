@@ -18,6 +18,8 @@
   --color-heat-empty: #eef0e6;
   --color-heat-tiny: #90ee90;
   --color-heat-full: #228b22;
+  /* A missed day in a challenge's race lanes: DAY_COLORS.missed in the app */
+  --color-heat-missed: #e3e6d3;
 
   --color-streak: #f5efe3;
   --color-streak-ink: #74583c;

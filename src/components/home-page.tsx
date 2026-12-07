@@ -7,6 +7,7 @@ import sessionOfferScreen from "@/assets/screens/session-offer.png";
 import sessionTimerScreen from "@/assets/screens/session-timer.png";
 import togetherAliveScreen from "@/assets/screens/together-alive.png";
 import togetherNoticeScreen from "@/assets/screens/together-notice.png";
+import { ChallengeRaceDemo } from "@/components/challenge-race-demo";
 import { Piece } from "@/components/confetti";
 import { GetBar } from "@/components/get-bar";
 import { Heatmap } from "@/components/heatmap";
@@ -17,7 +18,7 @@ import { StoreButtons } from "@/components/store-buttons";
 import { StoreQr } from "@/components/store-qr";
 import { PageCampaign } from "@/components/page-campaign";
 import { TinyHabitDemo } from "@/components/tiny-habit-demo";
-import { appStoreLink, type Campaign, site } from "@/lib/site";
+import { appStoreLink, type Campaign, showChallenges, site } from "@/lib/site";
 
 // The home page, in both versions of the hero test: `/` (version A) and `/b` (version B, which adds the try-it card).
 // src/proxy.ts sends about half the visits to `/` to `/b`. Only the hero's `aside` differs, so the test measures the card.
@@ -301,6 +302,65 @@ function Together() {
   );
 }
 
+// The challenge invitation's "How it works" and the bet's hint, in the app's words. "for that habit" stands in for the
+// habit's name.
+const challengeRules = [
+  {
+    title: "One point a day",
+    body: "The full habit or the 2-minute version: both score. More days wins, and a tie is a draw.",
+  },
+  {
+    title: "Only this habit",
+    body: "You see each other's days for that habit. Nothing else.",
+  },
+  {
+    title: "Quiet by design",
+    body: "Your reminder shows the score. At most one heads-up a day when the lead changes, then the result.",
+  },
+  {
+    title: "The bet",
+    body: "The one behind pays up, and a tie lets you both off. It stays between you two: the app never collects it.",
+  },
+];
+
+// Only with showChallenges (lib/site.ts). In both versions of the page, so the hero test stays fair.
+function Challenges() {
+  return (
+    <section aria-labelledby="challenges" className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+      {/* On a computer the race sits beside the words. Narrower, it comes between the heading and the rules. */}
+      <div className="grid gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,28.75rem)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
+        <div className="rise">
+          <p className="mb-1 font-hand text-2xl leading-tight text-forest md:text-[1.75rem]">Challenges</p>
+          <SectionHeading id="challenges" className="text-pine">
+            Race a friend to show up.
+          </SectionHeading>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted md:text-xl">
+            One habit, the same for both of you, for a week. Whoever shows up on more days wins.
+          </p>
+        </div>
+
+        <div className="rise -mx-2 sm:mx-auto sm:w-full sm:max-w-[28.75rem] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <ChallengeRaceDemo />
+        </div>
+
+        <div className="rise">
+          <ul className="grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:max-w-[38.75rem]">
+            {challengeRules.map((rule) => (
+              <li key={rule.title}>
+                <h3 className="text-lg leading-snug font-black text-pine">{rule.title}</h3>
+                <p className="mt-1 leading-snug text-pretty text-muted">{rule.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 rounded-[1.125rem] bg-sage px-4 py-3.5 leading-snug text-pretty text-pine lg:inline-block">
+            Still no leaderboards. A challenge is between you and one friend.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const identities = [
   { emoji: "📖", article: "a", word: "reader" },
   { emoji: "🏃", article: "a", word: "runner" },
@@ -495,6 +555,7 @@ export function HomePage({ campaign, aside }: HomePageProps) {
       <WhatIsPercenty />
       <StartSmall />
       <Together />
+      {showChallenges && <Challenges />}
       <Identity />
       <Growth />
       <LittleWins />
