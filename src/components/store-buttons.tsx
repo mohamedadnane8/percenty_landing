@@ -1,4 +1,39 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
+
+type Device = "iphone" | "ipad" | "android" | "computer";
+
+// Uses nothing from outside itself: its source is also written into the page, to run before the first paint
+function readDevice(): Device {
+  const agent = navigator.userAgent;
+  if (/Android/i.test(agent)) return "android";
+  if (/iPhone|iPod/.test(agent)) return "iphone";
+  // An iPad asks for pages with a Mac's user agent. The touch screen gives it away.
+  if (/iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "ipad";
+  return "computer";
+}
+
+const never = () => () => {};
+
+// Null on the server and while the page hydrates, since the HTML is the same for everyone
+export function useDevice() {
+  return useSyncExternalStore<Device | null>(never, readDevice, () => null);
+}
+
+// Marks the buttons' box with the device as the browser reads the page, so a button that is about to be swapped out is
+// never seen. Inert on the client, where React doesn't run scripts anyway:
+// node_modules/next/dist/docs/01-app/02-guides/preventing-flash-before-hydration.md
+function MarkDevice() {
+  return (
+    <script
+      type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: `document.currentScript.parentElement.dataset.device=(${readDevice})()` }}
+    />
+  );
+}
 
 function AppleGlyph() {
   return (
@@ -16,57 +51,62 @@ function PlayGlyph() {
   );
 }
 
-interface StoreButtonProps {
-  label: string;
-  href: string;
-  glyph: React.ReactNode;
-  variant: "primary" | "secondary";
-  onForest?: boolean;
-}
-
-function StoreButton({ label, href, glyph, variant, onForest }: StoreButtonProps) {
-  const base =
-    "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-base font-extrabold whitespace-nowrap transition sm:w-auto sm:gap-2.5 sm:px-6 sm:text-[1.0625rem]";
-  const look =
-    variant === "primary"
-      ? onForest
-        ? "bg-cream text-pine"
-        : "bg-pine text-cream"
-      : onForest
-        ? "bg-transparent text-cream ring-2 ring-cream/70"
-        : "bg-white text-pine shadow-card ring-1 ring-pine/15";
-
-  if (href) {
-    return (
-      <a href={href} className={`${base} ${look} hover:-translate-y-0.5 hover:shadow-lift`}>
-        {glyph}
-        {label}
-      </a>
-    );
-  }
-
-  // Not published yet: nothing to click, and no link that goes nowhere
+function StoreButton({ label, href, glyph, onForest }: { label: string; href: string; glyph: React.ReactNode; onForest?: boolean }) {
   return (
-    <span className={`${base} ${look} cursor-default`} aria-disabled="true">
+    <a
+      href={href}
+      className={`inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[1.0625rem] font-extrabold whitespace-nowrap transition hover:-translate-y-0.5 hover:shadow-lift sm:w-auto ${
+        onForest ? "bg-cream text-pine" : "bg-pine text-cream"
+      }`}
+    >
       {glyph}
       {label}
-      <span
-        className={`ml-0.5 rounded-full px-2 py-0.5 text-xs font-bold ${
-          // Primary is dark on the page and light on the forest panel, and secondary is the reverse
-          (variant === "primary") !== Boolean(onForest) ? "bg-cream/20 text-cream" : "bg-pine/10 text-pine"
-        }`}
-      >
-        Coming soon
-      </span>
-    </span>
+    </a>
   );
 }
 
-export function StoreButtons({ onForest, className = "" }: { onForest?: boolean; className?: string }) {
+interface StoreButtonsProps {
+  appStoreHref: string;
+  // Shown on computers in place of the button
+  qr: React.ReactNode;
+  onForest?: boolean;
+  id?: string;
+  className?: string;
+}
+
+// Only what this device can use: the App Store button on an iPhone or iPad, a QR code on a computer, and on Android
+// the Google Play button once there is one. The server sends the App Store button, which is also what crawlers and
+// visitors without JavaScript get.
+export function StoreButtons({ appStoreHref, qr, onForest, id, className = "" }: StoreButtonsProps) {
+  const device = useDevice();
+
+  let content: React.ReactNode;
+  if (device === "computer") {
+    content = qr;
+  } else if (device === "android") {
+    content = site.googlePlayUrl ? (
+      <StoreButton label="Get it on Google Play" href={site.googlePlayUrl} glyph={<PlayGlyph />} onForest={onForest} />
+    ) : (
+      <p className={`flex min-h-14 items-center justify-center text-center text-lg font-bold sm:justify-start sm:text-left ${onForest ? "text-cream" : "text-pine"}`}>
+        {/* A line break, if there is one, falls between the two sentences */}
+        <span>
+          <span className="inline-block">{site.name} is on iPhone for now.</span> <span className="inline-block">Android is coming.</span>
+        </span>
+      </p>
+    );
+  } else {
+    content = (
+      <div className="group-data-[device=android]:invisible group-data-[device=computer]:invisible">
+        <StoreButton label="Download for iPhone" href={appStoreHref} glyph={<AppleGlyph />} onForest={onForest} />
+      </div>
+    );
+  }
+
   return (
-    <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
-      <StoreButton label="Download for iOS" href={site.appStoreUrl} glyph={<AppleGlyph />} variant="primary" onForest={onForest} />
-      <StoreButton label="Get it on Google Play" href={site.googlePlayUrl} glyph={<PlayGlyph />} variant="secondary" onForest={onForest} />
+    // The QR card's tallest usual height is set aside on computers from the first paint, so nothing below moves when it appears
+    <div id={id} data-device={device ?? undefined} suppressHydrationWarning className={`group data-[device=computer]:min-h-[10.0625rem] ${className}`}>
+      <MarkDevice />
+      {content}
     </div>
   );
 }

@@ -9,16 +9,23 @@ import sessionTimerScreen from "@/assets/screens/session-timer.png";
 import togetherAliveScreen from "@/assets/screens/together-alive.png";
 import togetherNoticeScreen from "@/assets/screens/together-notice.png";
 import { Piece } from "@/components/confetti";
+import { GetBar } from "@/components/get-bar";
 import { Heatmap } from "@/components/heatmap";
 import { Mascot } from "@/components/mascot";
 import { Phone } from "@/components/phone";
 import { SpeechBubble } from "@/components/speech-bubble";
 import { StoreButtons } from "@/components/store-buttons";
+import { StoreQr } from "@/components/store-qr";
 import { TinyHabitDemo } from "@/components/tiny-habit-demo";
-import { site } from "@/lib/site";
+import { campaignBanner } from "@/lib/metadata";
+import { appStoreLink, type Campaign, site } from "@/lib/site";
+
+// What this version of the page counts its App Store downloads under
+const campaign: Campaign = "home-a";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  ...campaignBanner(campaign),
 };
 
 // The app itself. No rating: Google only accepts ratings collected on this site, not copied from the App Store.
@@ -62,26 +69,34 @@ function SectionHeading({ id, children, className = "" }: { id: string; children
   );
 }
 
-function Hero() {
+// `aside` is where another version of the page can put something of its own: under the button on phones, and in the
+// screenshot's place on wider screens
+function Hero({ campaign, aside }: { campaign: Campaign; aside?: React.ReactNode }) {
+  const storeLink = appStoreLink(campaign);
+
   return (
     <section aria-labelledby="hero-title" className="relative overflow-x-clip">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-8 pb-16 md:grid-cols-[1.35fr_1fr] md:gap-8 md:px-8 md:pt-14 md:pb-24">
         <div>
           <h1
             id="hero-title"
-            className="text-[clamp(2.5rem,12vw,5.25rem)] leading-[1] font-black tracking-tight text-pine md:text-[clamp(3rem,6.4vw,5.25rem)]"
+            className="text-[clamp(2.25rem,11vw,5.25rem)] leading-[1.04] font-black tracking-tight text-pine md:text-[clamp(2.75rem,5.8vw,4.5rem)]"
           >
-            <span className="block whitespace-nowrap">Small steps.</span>
-            <span className="block whitespace-nowrap">Lasting change.</span>
+            <span className="block whitespace-nowrap">One tiny habit.</span>
+            <span className="block whitespace-nowrap">One friend.</span>
+            <span className="block whitespace-nowrap">That&apos;s the plan.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed text-pretty text-muted md:text-[1.375rem]">
-            Build habits that stick, become who you want to be, and grow alongside people who care.
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted md:mt-6 md:text-[1.3125rem]">
+            {site.name} is a free habit tracker for iPhone. Every habit has a 2-minute version for busy days, and a friend who checks in
+            after {site.checkInAfterDays} missed days in a row.
           </p>
-          <StoreButtons className="mt-8" />
-          <p className="mt-6 font-hand text-2xl text-forest">You don&apos;t need to change your life overnight. You just need to start somewhere.</p>
+          <StoreButtons id="hero-store" appStoreHref={storeLink} qr={<StoreQr href={storeLink} />} className="mt-6 md:mt-8" />
+          <p className="mt-3 text-center text-sm text-muted sm:text-left md:text-base">Free · English and French</p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[21rem] md:max-w-[23rem]">
+        {aside && <div className="md:col-start-2 md:row-start-1">{aside}</div>}
+
+        <div className={`relative mx-auto w-full max-w-[21rem] md:max-w-[23rem] ${aside ? "md:hidden" : ""}`}>
           <div className="absolute top-[6%] left-1/2 aspect-square w-[118%] -translate-x-1/2 rounded-full bg-sand" aria-hidden="true" />
           <Piece shape="star" color="yellow" className="-top-2 left-0 size-9" />
           <Piece shape="triangle" color="blue" className="top-[18%] -right-3 size-8 md:-right-10" delay={1.2} />
@@ -92,12 +107,12 @@ function Hero() {
           <Phone
             src={homeScreen}
             alt="The Percenty home screen. The mascot says “You're someone who fuels your body well. Drink one glass is coming up.” above today's habits, each with its time, streak and a Start button."
-            preload
+            preload={!aside}
             className="relative mx-auto w-[84%]"
           />
 
           <div className="absolute -bottom-6 -left-2 flex items-end lg:-left-24">
-            <Mascot mood="happy" sizes="170px" className="w-32 lg:w-44" alt="Percenty's green triangle mascot, waving." preload />
+            <Mascot mood="happy" sizes="170px" className="w-32 lg:w-44" alt="Percenty's green triangle mascot, waving." preload={!aside} />
             <SpeechBubble tone="white" className="mb-20 -ml-3 whitespace-nowrap lg:mb-28">
               You did it! 🌱
             </SpeechBubble>
@@ -429,7 +444,9 @@ function Rhythm() {
   );
 }
 
-function FinalCta() {
+function FinalCta({ campaign }: { campaign: Campaign }) {
+  const storeLink = appStoreLink(campaign);
+
   return (
     <section
       id="download"
@@ -440,7 +457,7 @@ function FinalCta() {
         <div>
           <SectionHeading id="final-cta">Your next chapter starts small.</SectionHeading>
           <p className="mt-4 text-xl leading-relaxed text-pretty text-cream">One tiny step today can become a lasting habit tomorrow.</p>
-          <StoreButtons onForest className="mt-8" />
+          <StoreButtons onForest appStoreHref={storeLink} qr={<StoreQr href={storeLink} />} className="mt-8" />
         </div>
         <div className="relative mx-auto flex items-end">
           <div className="grid size-48 place-items-center rounded-full bg-cream md:size-60">
@@ -463,7 +480,7 @@ export default function HomePage() {
         // Static, and built only from the values in lib/site.ts
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Hero />
+      <Hero campaign={campaign} />
       <WhatIsPercenty />
       <StartSmall />
       <Together />
@@ -471,7 +488,8 @@ export default function HomePage() {
       <Growth />
       <LittleWins />
       <Rhythm />
-      <FinalCta />
+      <FinalCta campaign={campaign} />
+      <GetBar href={appStoreLink(campaign)} after="hero-store" before="download" />
     </>
   );
 }

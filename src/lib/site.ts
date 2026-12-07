@@ -6,7 +6,7 @@ const env = (value: string | undefined) => value?.trim() || "";
 // Listed in .claude/rules/user-facing-copy.md, so it changes with the backend.
 const checkInAfterDays = 2;
 
-// Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
+// Empty means not published yet. Android visitors then read that it's coming, instead of getting a button.
 const googlePlayUrl = env(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL);
 
 export const site = {
@@ -28,7 +28,6 @@ export const site = {
   url: (env(process.env.NEXT_PUBLIC_SITE_URL) || "https://percenty.app").replace(/\/$/, ""),
   // The address in the published policies and the app's Contact screen until a support@ mailbox replaces it
   supportEmail: env(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || "adnanealk@gmail.com",
-  // Empty means not published yet. The buttons then read "Coming soon" instead of linking anywhere.
   // No country in the App Store link, so Apple sends each visitor to their own country's store.
   appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL) || "https://apps.apple.com/app/percenty-habit-tracker/id6829891736",
   googlePlayUrl,
@@ -36,6 +35,21 @@ export const site = {
 
 // The number in the App Store link, for Safari's Smart App Banner. Empty when the app isn't published.
 export const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1] ?? "";
+
+// The provider token from App Store Connect (Analytics, Acquisition, Campaigns). Empty means no link is tracked.
+export const appStoreProviderToken = env(process.env.NEXT_PUBLIC_APP_STORE_PT);
+
+// One campaign for each version of the home page, so App Store Connect can compare their downloads
+export type Campaign = "home-a" | "home-b";
+
+export function appStoreLink(campaign: Campaign) {
+  if (!appStoreProviderToken) return site.appStoreUrl;
+  const link = new URL(site.appStoreUrl);
+  link.searchParams.set("pt", appStoreProviderToken);
+  link.searchParams.set("ct", campaign);
+  link.searchParams.set("mt", "8");
+  return link.toString();
+}
 
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.

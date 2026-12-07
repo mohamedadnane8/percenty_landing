@@ -1,5 +1,16 @@
 import type { Metadata } from "next";
-import { site } from "./site";
+import { appStoreId, appStoreProviderToken, type Campaign, site } from "./site";
+
+// Safari's Smart App Banner for a page with a campaign, so downloads started from the banner count for it. Next's
+// `itunes` field has no room for the tokens, so it is cleared and the tag written whole. Without a token this adds
+// nothing, and the page keeps the root layout's plain tag.
+export function campaignBanner(campaign: Campaign): Pick<Metadata, "itunes" | "other"> {
+  if (!appStoreId || !appStoreProviderToken) return {};
+  return {
+    itunes: null,
+    other: { "apple-itunes-app": `app-id=${appStoreId}, affiliate-data=pt=${appStoreProviderToken}&ct=${campaign}` },
+  };
+}
 
 // The root layout's Open Graph values would otherwise describe the homepage on every page.
 // Setting openGraph here also drops the inherited share image, so it is named again.
