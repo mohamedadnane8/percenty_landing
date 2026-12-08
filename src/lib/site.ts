@@ -40,7 +40,7 @@ export const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1] ?? "";
 // Facts the legal pages state. An empty value shows a highlighted "To confirm" note on the page instead
 // of a guess, and filling it in here replaces that note everywhere it appears.
 export const legal = {
-  lastUpdated: "December 3, 2026",
+  lastUpdated: "December 8, 2026",
   // Who is legally responsible for the data, such as your full name or a registered company
   operatorName: "Mohamed Adnane Al Khaiti",
   // From the published privacy policy
@@ -54,6 +54,11 @@ export const legal = {
   // Optional. A full sentence about the legal safeguard for sending data abroad, added after checking each provider's data processing terms.
   // Empty means the policy states no safeguard, which is the honest default until it is verified.
   transferSafeguards: "",
+  // How long an email invite to someone without an account is kept if nobody answers it. From the backend:
+  // DataRetentionService.UnclaimedInviteKeptFor (30 days), which deletes it on its hourly pass.
+  unclaimedInviteKeptFor: "30 days",
+  // How fast a privacy request by email is answered. GDPR allows one month. A manual process, so keep it to what you can really do.
+  requestResponseTime: "within one month",
   // From the published deletion policy. This is a manual process, so keep it to what you can really do.
   emailDeletionTimeline: "within 30 days of confirming your identity, unless a different timeline is required by law",
   // The copy of a person's own data the app keeps on the phone, to open with no connection. From the app:
