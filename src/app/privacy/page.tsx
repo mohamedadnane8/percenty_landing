@@ -97,6 +97,13 @@ export default function PrivacyPage() {
           copy.
         </Collected>
 
+        <Collected title="Invite links" why="so you can invite someone without typing their address.">
+          When you invite someone with a link, we create a random code for that invitation. Anyone who opens the link sees your first name and
+          whether it is a partner invite or a challenge, nothing else. We don&apos;t ask for your friend&apos;s contact details: you send the
+          link yourself. The code is deleted when the invitation is accepted or taken back, or a day after it expires (7 days). Our web host
+          sees the address of the page that was opened, as for any page of this site.
+        </Collected>
+
         <Collected title="Challenges" why="to run a week-long race between two partners, and to show its result and your record.">
           The challenges you send or accept: the habit&apos;s name and emoji, the dates, the bet if you add one (one of ours or your own words),
           who joined, each person&apos;s days in the race and the time they showed up, the result, and the nudges you send and receive. The

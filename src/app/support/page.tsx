@@ -103,6 +103,12 @@ const faqs: { question: string; answer: React.ReactNode }[] = [
           <a href={site.appStoreUrl}>App Store</a>, and they see your invite once they sign up with the email address you invited.
         </p>
         <p>
+          Newer versions of the app can also give you an invite link to send yourself, in a message or as a QR code to scan in person. A link
+          works once and lasts 7 days. If your friend sees &ldquo;This invite isn&apos;t open anymore&rdquo;, it was already used, taken back, or
+          its 7 days ran out. Ask the person who sent it for a new link: it takes them a few seconds. If you sent it, open Invitations sent in the
+          Together tab to share it again or make a new one.
+        </p>
+        <p>
           Once they accept, they can see that habit&apos;s streak, celebrate your milestones, and hear the next morning if you miss a scheduled
           day. After {site.checkInAfterDays} missed days in a row, they get a gentle prompt to check in. You can also make a little promise between yourselves, like
           buying them a coffee. The app never collects it.

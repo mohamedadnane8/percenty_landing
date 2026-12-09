@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HSF3Q67XRD.com.adnanealk.onepercent"],
+        "components": [{ "/": "/i/*" }, { "/": "/fr/i/*" }]
+      }
+    ]
+  }
+}
