@@ -86,7 +86,7 @@ export default function PrivacyPage() {
         <Collected title="Partners and invitations" why="to run accountability partnerships, and to let you stay in control of them.">
           Who you partner with, the email address you enter to invite someone, any promise you write, encouragement you send, and the people
           you block. If you invite someone who doesn&apos;t have an account, we keep the address you entered so the invite can find them if they
-          sign up with it.
+          sign up with it, for up to {legal.unclaimedInviteKeptFor}.
         </Collected>
 
         <Collected title="Invitation emails" why="so the person you invite finds out about the invitation.">
@@ -150,8 +150,8 @@ export default function PrivacyPage() {
         </ul>
         <p>
           They&apos;re told the morning after you miss a planned day, and after 2 missed days in a row they&apos;re nudged to check in. They
-          don&apos;t see your other habits, your rewards, or your identities. All of this works the same way in reverse when you support someone
-          else.
+          don&apos;t see your other habits, your rewards, or your identities. If the partnership ends, they still see your name on it, but no
+          longer your email address. All of this works the same way in reverse when you support someone else.
         </p>
         <p>
           <strong>In a challenge.</strong> A challenge is a one-week race on one habit with a partner, and it starts only when they accept.
@@ -177,8 +177,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           If someone invited you: you&apos;ll have received one email, at the address they entered, from Percenty on their behalf. We keep that
-          address with the invitation for as long as the invitation exists, and we don&apos;t add it to a mailing list. To have it removed,
-          email <SupportEmail />.
+          address with the invitation and don&apos;t add it to a mailing list. If you don&apos;t sign up with that address, the invitation and
+          the address are deleted {legal.unclaimedInviteKeptFor} after it was sent, or sooner if the person who invited you takes it back. To
+          have it removed before then, email <SupportEmail />.
         </p>
 
         <h2 id="providers">Who else handles your data</h2>
@@ -224,6 +225,11 @@ export default function PrivacyPage() {
             what was done and when for one year. Once an account is deleted, the note is no longer linked to it.
           </li>
           <li>
+            An invitation emailed to someone without an account is deleted, with the address, {legal.unclaimedInviteKeptFor} after it was
+            sent if nobody answers it, or about a day after it&apos;s taken back. When an invitation is declined or a partnership ends, we
+            remove the email address that was typed for it.
+          </li>
+          <li>
             If you start signing up but never enter the code, the details you entered are deleted automatically about 24 hours after we last
             emailed you a code.
           </li>
@@ -245,7 +251,11 @@ export default function PrivacyPage() {
         </ul>
         <p>
           Depending on where you live, you may also have the right to access, correct, delete, or export your data, and to object to or restrict
-          certain processing. To make a request, email <SupportEmail />.
+          certain processing. To make a request, email <SupportEmail />. We&apos;ll answer {legal.requestResponseTime}.
+        </p>
+        <p>
+          If you think we&apos;ve mishandled your data, you can complain to the data protection authority where you live, such as the CNIL in
+          France. We&apos;d appreciate the chance to put it right first, so please email us too.
         </p>
         <p>
           If you&apos;re in the EEA or UK, we rely on these legal bases: performing our contract with you, our legitimate interests (such as
