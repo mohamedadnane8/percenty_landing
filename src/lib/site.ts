@@ -31,6 +31,9 @@ export const site = {
   // No country in the App Store link, so Apple sends each visitor to their own country's store.
   appStoreUrl: env(process.env.NEXT_PUBLIC_APP_STORE_URL) || "https://apps.apple.com/app/percenty-habit-tracker/id6829891736",
   googlePlayUrl,
+  // The API the invite page asks for the sender's first name. Pass NEXT_PUBLIC_API_BASE_URL on the command line to point it
+  // at a local API, for example http://localhost:5059/api/v1/. Always ends with a slash.
+  apiBaseUrl: `${(env(process.env.NEXT_PUBLIC_API_BASE_URL) || "https://api.percenty.app/api/v1").replace(/\/+$/, "")}/`,
 };
 
 // The home page's Challenges section. The site says only what the live app does, and challenges aren't in it yet, so
