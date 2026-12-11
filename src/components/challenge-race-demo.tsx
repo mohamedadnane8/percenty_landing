@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Mascot, type Mood } from "./mascot";
 import { SpeechBubble } from "./speech-bubble";
 
-// A small working copy of a challenge race: you against Sara on one habit, Monday to Sunday. The wording is the app's
-// own, from the challenges strings. "Skip to the end of the week" is the demo's.
+// A small working copy of a challenge race: you against Sara on one habit, a one-week race. The wording is the app's
+// own, from the challenges strings. "Skip to the end of the race" is the demo's.
 type Step = "day" | "logged" | "result";
 
 // D shown up, X missed, O today and still open, U still to come. A race draws the full habit and the 2-minute version
@@ -52,16 +52,16 @@ const scenes: Record<Step, Scene> = {
     dayLine: "Day 4 of 7",
     mood: "excited",
     bubble: "4–3! You're back ahead of Sara.",
-    action: "Skip to the end of the week",
+    action: "Skip to the end of the race",
     next: "result",
   },
   result: {
     you: days("DDDDDXD"),
     sara: days("DXDDDDX"),
     pill: "Finished",
-    dayLine: "You beat Sara this week",
+    dayLine: "You beat Sara",
     mood: "excited",
-    bubble: "You won the week!",
+    bubble: "You won the race!",
     action: "Rematch",
     next: "day",
   },

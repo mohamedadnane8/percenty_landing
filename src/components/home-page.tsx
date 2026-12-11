@@ -307,7 +307,7 @@ function Together() {
 const challengeRules = [
   {
     title: "One point a day",
-    body: "The full habit or the 2-minute version: both score. More days wins, and a tie is a draw.",
+    body: "The full habit or the 2-minute version: both score. Whoever keeps more of their own plan wins, and a tie is a draw.",
   },
   {
     title: "Only this habit",
@@ -335,7 +335,7 @@ function Challenges() {
             Race a friend to show up.
           </SectionHeading>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-muted md:text-xl">
-            One habit, the same for both of you, for a week. Whoever shows up on more days wins.
+            One habit, each of you on your own days, for as long as you choose. Whoever keeps more of their own plan wins.
           </p>
         </div>
 

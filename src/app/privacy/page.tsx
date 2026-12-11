@@ -104,7 +104,7 @@ export default function PrivacyPage() {
           sees the address of the page that was opened, as for any page of this site.
         </Collected>
 
-        <Collected title="Challenges" why="to run a week-long race between two partners, and to show its result and your record.">
+        <Collected title="Challenges" why="to run a race between two partners on dates they choose, and to show its result and your record.">
           The challenges you send or accept: the habit&apos;s name and emoji, the dates, the bet if you add one (one of ours or your own words),
           who joined, each person&apos;s days in the race and the time they showed up, the result, and the nudges you send and receive. The
           reminder time you set for a challenge stays private to you.
@@ -161,12 +161,12 @@ export default function PrivacyPage() {
           longer your email address. All of this works the same way in reverse when you support someone else.
         </p>
         <p>
-          <strong>In a challenge.</strong> A challenge is a one-week race on one habit with a partner, and it starts only when they accept.
+          <strong>In a challenge.</strong> A challenge is a race on one habit with a partner, over dates you choose, and it starts only when they accept.
           Before they accept, they see your name, the habit&apos;s name and emoji, and the bet. Once it starts, they can see:
         </p>
         <ul>
           <li>
-            The days you showed up in that week, with the full habit or the 2-minute version, and which days were days off or paused
+            The days you showed up during the race, with the full habit or the 2-minute version, and which days were days off or paused
           </li>
           <li>The time you showed up each day, in your own time</li>
           <li>Your 2-minute version, and whether you changed it that day</li>
